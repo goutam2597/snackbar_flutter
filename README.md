@@ -60,7 +60,7 @@ Regular, compact everyday sizes for iOS & Android apps:
 
 ```yaml
 dependencies:
-  snackbar_flutter: ^2.0.0
+  snackbar_flutter: ^2.1.0
 ```
 
 Or run:
@@ -100,6 +100,28 @@ CustomSnackBar.show(
   actionLabel: 'UNDO',
   onActionPressed: () {
     // Undo logic
+  },
+);
+```
+
+### Undo Countdown Timer
+
+Show a live circular countdown ring inside the action button and run `onCountdownComplete` only if the user doesn't tap **Undo**:
+
+```dart
+CustomSnackBar.show(
+  context: context,
+  message: 'Email archived',
+  style: SnackBarStyle.materialSingleLine,
+  duration: const Duration(seconds: 5),
+  actionLabel: 'UNDO',
+  showCountdown: true,
+  dismissOnAction: true,
+  onActionPressed: () {
+    // Restore the email
+  },
+  onCountdownComplete: () {
+    // Commit the archive after timer expires
   },
 );
 ```
@@ -245,6 +267,9 @@ CustomSnackBar.show(
 | `dismissDirection` | `SnackBarDismissDirection` | `any` | `left`, `right`, `top`, `bottom`, `any` |
 | `showCloseButton` | `bool` | `false` | Show trailing close icon button |
 | `showProgressBar` | `bool` | `false` | Show live countdown bar |
+| `showCountdown` | `bool` | `false` | Show circular undo countdown ring & seconds |
+| `onCountdownComplete` | `VoidCallback?` | `null` | Fires only if timer expires without user action |
+| `dismissOnAction` | `bool` | `false` | Immediately dismiss when action button is tapped |
 | `timestamp` | `String?` | `null` | Optional timestamp (e.g. `'now'`) |
 | `width` | `double?` | `null` | Fixed width override |
 | `margin` | `EdgeInsets?` | safe-area | Custom outer margin |

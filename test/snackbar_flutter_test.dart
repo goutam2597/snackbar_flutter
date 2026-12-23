@@ -281,6 +281,86 @@ void main() {
       await tester.pump();
     });
 
+    testWidgets('Undo countdown renders and skips completion on tap', (
+      WidgetTester tester,
+    ) async {
+      bool undone = false;
+      bool expired = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => ElevatedButton(
+                onPressed: () {
+                  CustomSnackBar.show(
+                    context: context,
+                    message: 'Email deleted',
+                    style: SnackBarStyle.materialSingleLine,
+                    duration: const Duration(seconds: 5),
+                    actionLabel: 'UNDO',
+                    showCountdown: true,
+                    dismissOnAction: true,
+                    onActionPressed: () => undone = true,
+                    onCountdownComplete: () => expired = true,
+                  );
+                },
+                child: const Text('Delete'),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Delete'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.text('5'), findsOneWidget);
+
+      await tester.tap(find.text('UNDO'));
+      await tester.pumpAndSettle();
+
+      expect(undone, isTrue);
+      expect(expired, isFalse);
+      expect(find.text('Email deleted'), findsNothing);
+    });
+
+    testWidgets('onCountdownComplete fires when timer expires naturally', (
+      WidgetTester tester,
+    ) async {
+      bool expired = false;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => ElevatedButton(
+                onPressed: () {
+                  CustomSnackBar.show(
+                    context: context,
+                    message: 'Removing item',
+                    style: SnackBarStyle.iosToast,
+                    duration: const Duration(seconds: 2),
+                    actionLabel: 'Undo',
+                    showCountdown: true,
+                    onCountdownComplete: () => expired = true,
+                  );
+                },
+                child: const Text('Remove'),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Remove'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+
+      expect(expired, isTrue);
+    });
+
     testWidgets('SnackBarView renders inline without Overlay', (
       WidgetTester tester,
     ) async {

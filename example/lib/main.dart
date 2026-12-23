@@ -313,6 +313,7 @@ class _SnackBarCatalogPageState extends State<SnackBarCatalogPage> {
   SnackBarDismissDirection _dismissDirection = SnackBarDismissDirection.any;
   bool _dark = false;
   bool _showAction = true;
+  bool _showCountdown = true;
   bool _showClose = false;
   bool _showProgress = false;
   bool _replaceExisting = true;
@@ -329,14 +330,16 @@ class _SnackBarCatalogPageState extends State<SnackBarCatalogPage> {
       type: _type,
       style: entry.style,
       position: _position,
-      duration: const Duration(seconds: 3),
+      duration: Duration(seconds: _showCountdown ? 5 : 3),
       replaceExisting: _replaceExisting,
       dismissDirection: _dismissDirection,
+      dismissOnAction: true,
       showCloseButton: _showClose,
       showProgressBar: _showProgress,
+      showCountdown: _showCountdown,
       timestamp: 'now',
       actionLabel: _showAction ? 'Undo' : null,
-      onActionPressed: _showAction ? CustomSnackBar.dismiss : null,
+      onActionPressed: _showAction ? () {} : null,
     );
   }
 
@@ -371,7 +374,7 @@ class _SnackBarCatalogPageState extends State<SnackBarCatalogPage> {
             ),
             const SizedBox(width: 8),
             Text(
-              '2.0.0',
+              '2.1.0',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
@@ -676,7 +679,9 @@ class _SnackBarCatalogPageState extends State<SnackBarCatalogPage> {
                                 : null,
                             showCloseButton: _showClose,
                             showProgressBar: _showProgress,
-                            progress: 0.65,
+                            showCountdown: _showCountdown,
+                            progress: 0.72,
+                            remainingSeconds: 4,
                             timestamp: 'now',
                           ),
                         ),
@@ -809,6 +814,15 @@ class _SnackBarCatalogPageState extends State<SnackBarCatalogPage> {
                 'Include Undo action where supported',
                 _showAction,
                 (v) => setState(() => _showAction = v),
+                textPrimary,
+                textMuted,
+              ),
+              Divider(height: 1, color: border),
+              _switchRow(
+                'Show undo timer',
+                'Circular countdown ring inside action button',
+                _showCountdown,
+                (v) => setState(() => _showCountdown = v),
                 textPrimary,
                 textMuted,
               ),

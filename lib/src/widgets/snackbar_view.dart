@@ -20,7 +20,9 @@ class SnackBarView extends StatelessWidget {
   final VoidCallback? onClose;
   final bool showCloseButton;
   final bool showProgressBar;
+  final bool showCountdown;
   final double? progress;
+  final int? remainingSeconds;
   final String? timestamp;
   final Color? titleColor;
   final Color? messageColor;
@@ -43,7 +45,9 @@ class SnackBarView extends StatelessWidget {
     this.onClose,
     this.showCloseButton = false,
     this.showProgressBar = false,
+    this.showCountdown = false,
     this.progress,
+    this.remainingSeconds,
     this.timestamp,
     this.titleColor,
     this.messageColor,
@@ -67,7 +71,9 @@ class SnackBarView extends StatelessWidget {
       onClose: onClose,
       showCloseButton: showCloseButton,
       showProgressBar: showProgressBar,
+      showCountdown: showCountdown,
       progress: progress,
+      remainingSeconds: remainingSeconds,
       timestamp: timestamp,
       titleColor: titleColor,
       messageColor: messageColor,

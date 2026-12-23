@@ -208,17 +208,32 @@ class LayoutStyles {
                             color: c.isLightColor ? accent : Colors.white,
                             borderRadius: BorderRadius.circular(9),
                           ),
-                          child: Text(
-                            c.actionLabel!,
-                            style: TextStyle(
-                              color: c.isLightColor
-                                  ? Colors.white
-                                  : c.darken(0.14),
-                              fontSize: 12,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: 0.4,
-                              decoration: TextDecoration.none,
-                            ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (c.showCountdown) ...[
+                                c.buildCountdownBadge(
+                                  color: c.isLightColor
+                                      ? Colors.white
+                                      : c.darken(0.14),
+                                  size: 18,
+                                  strokeWidth: 1.8,
+                                )!,
+                                const SizedBox(width: 6),
+                              ],
+                              Text(
+                                c.actionLabel!,
+                                style: TextStyle(
+                                  color: c.isLightColor
+                                      ? Colors.white
+                                      : c.darken(0.14),
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w700,
+                                  letterSpacing: 0.4,
+                                  decoration: TextDecoration.none,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),

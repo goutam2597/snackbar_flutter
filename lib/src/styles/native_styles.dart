@@ -87,6 +87,9 @@ class NativeStyles {
     final actionColor = c.isLightColor
         ? const Color(0xFF93C5FD)
         : c.lighten(0.18);
+    final actionCountdown = c.showCountdown
+        ? c.buildCountdownBadge(color: actionColor, size: 18, strokeWidth: 1.8)
+        : null;
     final action = c.actionLabel != null
         ? Material(
             color: Colors.transparent,
@@ -95,15 +98,24 @@ class NativeStyles {
               borderRadius: BorderRadius.circular(4),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-                child: Text(
-                  c.actionLabel!,
-                  style: TextStyle(
-                    color: actionColor,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 0.15,
-                    decoration: TextDecoration.none,
-                  ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (actionCountdown != null) ...[
+                      actionCountdown,
+                      const SizedBox(width: 6),
+                    ],
+                    Text(
+                      c.actionLabel!,
+                      style: TextStyle(
+                        color: actionColor,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.15,
+                        decoration: TextDecoration.none,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -211,6 +223,13 @@ class NativeStyles {
   static Widget slimLine(SnackBarStyleConfig c) {
     final radius = c.borderRadius ?? 10.0;
     final dotColor = c.isLightColor ? const Color(0xFF475569) : c.color;
+    final slimCountdown = c.showCountdown
+        ? c.buildCountdownBadge(
+            color: const Color(0xFF111827),
+            size: 18,
+            strokeWidth: 1.8,
+          )
+        : null;
     final action = c.actionLabel != null
         ? Material(
             color: Colors.transparent,
@@ -219,14 +238,23 @@ class NativeStyles {
               borderRadius: BorderRadius.circular(4),
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                child: Text(
-                  c.actionLabel!,
-                  style: const TextStyle(
-                    color: Color(0xFF111827),
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w600,
-                    decoration: TextDecoration.none,
-                  ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (slimCountdown != null) ...[
+                      slimCountdown,
+                      const SizedBox(width: 6),
+                    ],
+                    Text(
+                      c.actionLabel!,
+                      style: const TextStyle(
+                        color: Color(0xFF111827),
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        decoration: TextDecoration.none,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),

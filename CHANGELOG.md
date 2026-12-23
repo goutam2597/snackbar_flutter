@@ -1,3 +1,12 @@
+## 2.1.0
+
+* **Added Undo Countdown Timer:**
+  - New `showCountdown` parameter renders a sleek circular countdown ring with live remaining seconds right inside the action button across all styles (including `iosToast`, `materialSingleLine`, `slimLine`, and `expanded`).
+  - New `onCountdownComplete` callback fires only when the timer expires naturally (automatically skipped when the user taps the action button, closes, or swipes away).
+  - New `dismissOnAction` parameter optionally dismisses the snackbar immediately when the action button is tapped.
+  - Added `remainingSeconds` preview parameter to `SnackBarView`.
+  - Enabled undo countdown toggle in the example app's Options tab (default on with 5s timer).
+
 ## 2.0.0
 
 * **4 New Native Single-Line Styles (Everyday Production Sizes):**

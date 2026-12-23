@@ -7,6 +7,6 @@ void main() {
   ) async {
     await tester.pumpWidget(const MyApp());
     expect(find.text('Snackbar Flutter'), findsOneWidget);
-    expect(find.text('2.0.0'), findsOneWidget);
+    expect(find.text('2.1.0'), findsOneWidget);
   });
 }

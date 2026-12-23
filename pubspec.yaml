@@ -1,6 +1,6 @@
 name: snackbar_flutter
 description: A highly customizable Flutter package with 36 snackbar styles including native single-line iOS & Material sizes, glassmorphism, aurora, neon, brutalist, pixel, progress bars, stacking, and inline previews.
-version: 2.0.0
+version: 2.1.0
 homepage: https://snackbar.monomarket.site/
 repository: https://github.com/goutam2597/snackbar_flutter
 issue_tracker: https://github.com/goutam2597/snackbar_flutter/issues

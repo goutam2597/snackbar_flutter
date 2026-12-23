@@ -21,9 +21,12 @@ class SnackBarWidget extends StatefulWidget {
   final VoidCallback? onTap;
   final String? actionLabel;
   final VoidCallback? onActionPressed;
+  final VoidCallback? onCountdownComplete;
   final bool dismissible;
+  final bool dismissOnAction;
   final bool showCloseButton;
   final bool showProgressBar;
+  final bool showCountdown;
   final String? timestamp;
   final double? width;
   final EdgeInsets? margin;
@@ -53,9 +56,12 @@ class SnackBarWidget extends StatefulWidget {
     this.onTap,
     this.actionLabel,
     this.onActionPressed,
+    this.onCountdownComplete,
     required this.dismissible,
+    this.dismissOnAction = false,
     this.showCloseButton = false,
     this.showProgressBar = false,
+    this.showCountdown = false,
     this.timestamp,
     this.width,
     this.margin,
@@ -85,6 +91,7 @@ class _SnackBarWidgetState extends State<SnackBarWidget>
   final Key _dismissibleKey = UniqueKey();
   Timer? _autoDismissTimer;
   bool _isDismissed = false;
+  bool _cancelledByUser = false;
 
   @override
   void initState() {
@@ -134,7 +141,28 @@ class _SnackBarWidgetState extends State<SnackBarWidget>
         ? Duration(milliseconds: widget.duration.inMilliseconds - reverseMs)
         : widget.duration;
 
-    _autoDismissTimer = Timer(waitDuration, _handleDismiss);
+    _autoDismissTimer = Timer(waitDuration, _handleAutoDismiss);
+  }
+
+  void _handleAutoDismiss() {
+    if (_isDismissed) return;
+    if (!_cancelledByUser) {
+      widget.onCountdownComplete?.call();
+    }
+    _handleDismiss();
+  }
+
+  void _handleActionPressed() {
+    _cancelledByUser = true;
+    widget.onActionPressed?.call();
+    if (widget.dismissOnAction) {
+      _handleDismiss();
+    }
+  }
+
+  void _handleUserClose() {
+    _cancelledByUser = true;
+    _handleDismiss();
   }
 
   void _handleDismiss() {
@@ -198,9 +226,18 @@ class _SnackBarWidgetState extends State<SnackBarWidget>
         );
 
     final bool needsLiveProgress =
-        widget.showProgressBar || widget.style == SnackBarStyle.progressBar;
+        widget.showProgressBar ||
+        widget.showCountdown ||
+        widget.style == SnackBarStyle.progressBar;
 
     Widget buildContent(double? progress) {
+      final int? remainingSeconds = widget.showCountdown && progress != null
+          ? (widget.duration.inMilliseconds * progress / 1000).ceil().clamp(
+              0,
+              (widget.duration.inMilliseconds / 1000).ceil(),
+            )
+          : null;
+
       if (widget.customBuilder != null) {
         return widget.customBuilder!(
           context,
@@ -220,11 +257,18 @@ class _SnackBarWidgetState extends State<SnackBarWidget>
           icon: widget.icon,
           type: widget.type,
           actionLabel: widget.actionLabel,
-          onActionPressed: widget.onActionPressed,
-          onClose: _handleDismiss,
+          onActionPressed:
+              widget.onActionPressed != null ||
+                  widget.dismissOnAction ||
+                  widget.showCountdown
+              ? _handleActionPressed
+              : null,
+          onClose: _handleUserClose,
           showCloseButton: widget.showCloseButton,
           showProgressBar: widget.showProgressBar,
+          showCountdown: widget.showCountdown,
           progress: progress,
+          remainingSeconds: remainingSeconds,
           timestamp: widget.timestamp,
           titleColor: widget.titleColor,
           messageColor: widget.messageColor,
@@ -255,6 +299,7 @@ class _SnackBarWidgetState extends State<SnackBarWidget>
         onDismissed: (_) {
           if (!_isDismissed) {
             _isDismissed = true;
+            _cancelledByUser = true;
             _autoDismissTimer?.cancel();
             widget.onDismiss();
           }

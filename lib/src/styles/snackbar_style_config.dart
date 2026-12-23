@@ -13,7 +13,9 @@ class SnackBarStyleConfig {
   final VoidCallback? onClose;
   final bool showCloseButton;
   final bool showProgressBar;
+  final bool showCountdown;
   final double? progress;
+  final int? remainingSeconds;
   final String? timestamp;
   final Color? titleColor;
   final Color? messageColor;
@@ -34,7 +36,9 @@ class SnackBarStyleConfig {
     this.onClose,
     this.showCloseButton = false,
     this.showProgressBar = false,
+    this.showCountdown = false,
     this.progress,
+    this.remainingSeconds,
     this.timestamp,
     this.titleColor,
     this.messageColor,
@@ -139,6 +143,46 @@ class SnackBarStyleConfig {
     );
   }
 
+  /// Renders a compact circular countdown indicator showing remaining seconds
+  /// and an animated arc matching [progress].
+  Widget? buildCountdownBadge({
+    Color? color,
+    double size = 20,
+    double strokeWidth = 2.0,
+  }) {
+    if (!showCountdown) return null;
+    final fg = color ?? onColor;
+    final pct = (progress ?? 0.72).clamp(0.0, 1.0);
+    final secs = remainingSeconds ?? 5;
+
+    return SizedBox(
+      width: size,
+      height: size,
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          CircularProgressIndicator(
+            value: pct,
+            strokeWidth: strokeWidth,
+            color: fg,
+            backgroundColor: fg.withValues(alpha: 0.24),
+          ),
+          Text(
+            '$secs',
+            style: TextStyle(
+              color: fg,
+              fontSize: size * 0.48,
+              fontWeight: FontWeight.w800,
+              height: 1.0,
+              fontFeatures: const [FontFeature.tabularFigures()],
+              decoration: TextDecoration.none,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   /// Build an optional crisp action pill button matching the current style surface.
   Widget? buildActionButton({
     Color? backgroundColor,
@@ -158,6 +202,9 @@ class SnackBarStyleConfig {
         (isLightColor
             ? const Color(0xFF0F172A).withValues(alpha: 0.08)
             : Colors.white.withValues(alpha: 0.18));
+    final countdown = showCountdown
+        ? buildCountdownBadge(color: fg, size: 18, strokeWidth: 1.8)
+        : null;
     return Material(
       color: Colors.transparent,
       child: InkWell(
@@ -172,15 +219,21 @@ class SnackBarStyleConfig {
                 ? Border.all(color: borderColor, width: 1)
                 : null,
           ),
-          child: Text(
-            actionLabel!,
-            style: TextStyle(
-              color: fg,
-              fontSize: fontSize,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 0.4,
-              decoration: TextDecoration.none,
-            ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (countdown != null) ...[countdown, const SizedBox(width: 6)],
+              Text(
+                actionLabel!,
+                style: TextStyle(
+                  color: fg,
+                  fontSize: fontSize,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.4,
+                  decoration: TextDecoration.none,
+                ),
+              ),
+            ],
           ),
         ),
       ),
