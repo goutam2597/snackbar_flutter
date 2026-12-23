@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../clippers/diagonal_clipper.dart';
 import '../painters/bubble_tail_painter.dart';
 import 'snackbar_style_config.dart';

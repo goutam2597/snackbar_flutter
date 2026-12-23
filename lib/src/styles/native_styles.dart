@@ -1,5 +1,7 @@
 import 'dart:ui' show ImageFilter;
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import 'snackbar_style_config.dart';
 
 /// Restrained, everyday single-line native-sized snackbar styles:

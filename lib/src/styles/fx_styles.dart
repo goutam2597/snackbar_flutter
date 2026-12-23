@@ -1,5 +1,7 @@
 import 'dart:ui' show ImageFilter;
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../painters/dot_pattern_painter.dart';
 import '../painters/grunge_painter.dart';
 import '../painters/pixel_border_painter.dart';

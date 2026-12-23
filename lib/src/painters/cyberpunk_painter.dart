@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Custom painter for sci-fi cyberpunk HUD borders, reticles, and scanlines.
 class CyberpunkPainter extends CustomPainter {

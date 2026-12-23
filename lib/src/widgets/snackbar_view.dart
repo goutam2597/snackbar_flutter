@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../enums/snackbar_style.dart';
 import '../enums/snackbar_type.dart';
 import '../styles/snackbar_style_config.dart';

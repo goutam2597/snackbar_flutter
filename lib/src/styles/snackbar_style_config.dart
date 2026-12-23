@@ -1,4 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
 import '../enums/snackbar_type.dart';
 
 /// Shared configuration and smart contrast/theme helpers passed to every style.

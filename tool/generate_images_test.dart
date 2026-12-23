@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -90,7 +91,6 @@ class _CardSpec {
   final String label;
   final bool darkBg;
   final String? actionLabel;
-  final bool showClose;
 
   const _CardSpec({
     required this.style,
@@ -100,7 +100,6 @@ class _CardSpec {
     required this.label,
     this.darkBg = false,
     this.actionLabel,
-    this.showClose = false,
   });
 }
 
@@ -222,7 +221,6 @@ Widget _buildSheet({
                       type: spec.type,
                       style: spec.style,
                       actionLabel: spec.actionLabel,
-                      showCloseButton: spec.showClose,
                       progress: 0.72,
                       timestamp: 'now',
                     ),
@@ -376,8 +374,7 @@ void main() {
       outputPath: 'screenshots/styles_core.png',
       child: _buildSheet(
         heading: 'Core Styles (1–8)',
-        subtitle:
-            'Refined everyday notifications with smart contrast & action buttons',
+        subtitle: 'Refined everyday notifications with smart contrast & action buttons',
         items: const [
           _CardSpec(
             style: SnackBarStyle.classic,
@@ -453,8 +450,7 @@ void main() {
       outputPath: 'screenshots/styles_modern.png',
       child: _buildSheet(
         heading: '8 Brand-New v2.0 Styles',
-        subtitle:
-            'Aurora, Dynamic Island, Cyberpunk, Brutalist, Spotlight, Progress Bar, Ribbon & Timeline',
+        subtitle: 'Aurora, Dynamic Island, Cyberpunk, Brutalist, Spotlight, Progress Bar, Ribbon & Timeline',
         darkSheet: true,
         items: const [
           _CardSpec(
@@ -529,8 +525,7 @@ void main() {
       outputPath: 'screenshots/styles_fx.png',
       child: _buildSheet(
         heading: 'Effect & Texture Styles',
-        subtitle:
-            'Neon bloom, Liquid Glass, Neumorphic, Pixel RPG, Grunge, Stripes, 3D & Halftone Dots',
+        subtitle: 'Neon bloom, Liquid Glass, Neumorphic, Pixel RPG, Grunge, Stripes, 3D & Halftone Dots',
         items: const [
           _CardSpec(
             style: SnackBarStyle.neon,
@@ -601,8 +596,7 @@ void main() {
       outputPath: 'screenshots/styles_layout.png',
       child: _buildSheet(
         heading: 'Layout & Shape Styles',
-        subtitle:
-            'Compact, Pill, Icon Only, Card, Expanded, Banner, Bubble & Diagonal',
+        subtitle: 'Compact, Pill, Icon Only, Card, Expanded, Banner, Bubble & Diagonal',
         cellHeight: 230,
         items: const [
           _CardSpec(
@@ -675,8 +669,7 @@ void main() {
       outputPath: 'screenshots/types_showcase.png',
       child: _buildSheet(
         heading: '10 Built-in Types',
-        subtitle:
-            'Automatic color harmony, icons, and guaranteed text contrast (even on Light!)',
+        subtitle: 'Automatic color harmony, icons, and guaranteed text contrast (even on Light!)',
         items: const [
           _CardSpec(
             style: SnackBarStyle.classic,

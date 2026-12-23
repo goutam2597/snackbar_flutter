@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui' as ui;
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Future<void> _renderIcon({
@@ -58,15 +59,16 @@ Future<void> _renderIcon({
     Rect.fromLTWH(s * 0.14, s * 0.42, s * 0.72, s * 0.28),
     Radius.circular(s * 0.08),
   );
-  canvas.drawRRect(
-    pillRect,
-    Paint()..color = const Color(0xFFFFFFFF),
-  );
+  canvas.drawRRect(pillRect, Paint()..color = const Color(0xFFFFFFFF));
 
   // Emerald status circle
   final dotCenter = Offset(s * 0.285, s * 0.56);
   final dotRadius = s * 0.078;
-  canvas.drawCircle(dotCenter, dotRadius, Paint()..color = const Color(0xFF10B981));
+  canvas.drawCircle(
+    dotCenter,
+    dotRadius,
+    Paint()..color = const Color(0xFF10B981),
+  );
 
   // Crisp white checkmark inside circle
   final checkPath = Path()
@@ -114,11 +116,31 @@ void main() {
   testWidgets('Generate Android and Web app icons', (tester) async {
     await tester.runAsync(() async {
       const targets = [
-        (48, 'example/android/app/src/main/res/mipmap-mdpi/ic_launcher.png', false),
-        (72, 'example/android/app/src/main/res/mipmap-hdpi/ic_launcher.png', false),
-        (96, 'example/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png', false),
-        (144, 'example/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png', false),
-        (192, 'example/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png', false),
+        (
+          48,
+          'example/android/app/src/main/res/mipmap-mdpi/ic_launcher.png',
+          false,
+        ),
+        (
+          72,
+          'example/android/app/src/main/res/mipmap-hdpi/ic_launcher.png',
+          false,
+        ),
+        (
+          96,
+          'example/android/app/src/main/res/mipmap-xhdpi/ic_launcher.png',
+          false,
+        ),
+        (
+          144,
+          'example/android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png',
+          false,
+        ),
+        (
+          192,
+          'example/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png',
+          false,
+        ),
         (32, 'example/web/favicon.png', false),
         (192, 'example/web/icons/Icon-192.png', false),
         (512, 'example/web/icons/Icon-512.png', false),

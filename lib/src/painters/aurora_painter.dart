@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Custom painter for soft ethereal aurora borealis radial mesh blobs.
 class AuroraPainter extends CustomPainter {

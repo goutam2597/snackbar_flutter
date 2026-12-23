@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Custom painter for an authentic 8-bit retro pixel dialog border with bevel.
 class PixelBorderPainter extends CustomPainter {

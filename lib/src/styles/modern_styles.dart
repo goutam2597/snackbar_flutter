@@ -1,5 +1,7 @@
 import 'dart:ui' show ImageFilter;
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import '../clippers/diagonal_clipper.dart';
 import '../painters/aurora_painter.dart';
 import '../painters/cyberpunk_painter.dart';

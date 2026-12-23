@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Custom clipper for sleek angled diagonal edges.
 class DiagonalClipper extends CustomClipper<Path> {

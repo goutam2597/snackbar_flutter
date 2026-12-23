@@ -60,7 +60,7 @@ Regular, compact everyday sizes for iOS & Android apps:
 
 ```yaml
 dependencies:
-  snackbar_flutter: ^2.1.0
+  snackbar_flutter: ^2.1.1
 ```
 
 Or run:

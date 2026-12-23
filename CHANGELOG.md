@@ -1,3 +1,10 @@
+## 2.1.1
+
+* **Pub.dev Score 160/160 Fixes:**
+  - Migrated imports from deprecated `package:flutter/material.dart` to official `package:material_ui/material_ui.dart` (`^1.14.0`, Flutter `>=3.47.0`, Dart `^3.13.0`) to clear all 19 analyzer deprecation infos.
+  - Shortened `pubspec.yaml` description to 157 characters (within the 60–180 char guideline).
+  - Updated `homepage` to the live GitHub repository URL and removed unreachable `documentation` URL so HTTP HEAD checks pass cleanly.
+
 ## 2.1.0
 
 * **Added Undo Countdown Timer:**

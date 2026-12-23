@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Custom painter for a staggered halftone dot pattern fading right-to-left.
 class DotPatternPainter extends CustomPainter {

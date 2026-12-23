@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Custom painter for a smooth curved speech bubble tail.
 class BubbleTailPainter extends CustomPainter {

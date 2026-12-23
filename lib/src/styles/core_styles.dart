@@ -1,5 +1,7 @@
 import 'dart:ui' show ImageFilter;
-import 'package:flutter/material.dart';
+
+import 'package:material_ui/material_ui.dart';
+
 import 'snackbar_style_config.dart';
 
 /// Core snackbar styles: classic, frosted, minimal, gradient, floating,
@@ -387,9 +389,8 @@ class CoreStyles {
                           height: 42,
                           decoration: BoxDecoration(
                             color: c.isLightColor
-                                ? const Color(
-                                    0xFF0F172A,
-                                  ).withValues(alpha: 0.08)
+                                ? const Color(0xFF0F172A)
+                                      .withValues(alpha: 0.08)
                                 : Colors.white.withValues(alpha: 0.24),
                             shape: BoxShape.circle,
                             border: Border.all(
