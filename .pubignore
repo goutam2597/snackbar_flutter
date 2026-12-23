@@ -13,8 +13,12 @@ example/.dart_tool/
 example/.flutter-plugins
 example/.flutter-plugins-dependencies
 
-# Ignore screenshots from published tarball (loaded via raw.githubusercontent.com)
-screenshots/
+# Keep only screenshots declared in pubspec.yaml for pub.dev gallery
+screenshots/*
+!screenshots/banner.png
+!screenshots/device_overlay.png
+!screenshots/styles_native.png
+!screenshots/styles_modern.png
 
 # Ignore local generator scripts & structure notes
 tool/

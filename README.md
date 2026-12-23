@@ -1,12 +1,15 @@
-# Snackbar Flutter
+# Snackbar Flutter — Toast, Alert & Notification Styles for Flutter
 
-![Snackbar Flutter v2.0 Banner](https://raw.githubusercontent.com/goutam2597/snackbar_flutter/main/screenshots/banner.png)
+![Snackbar Flutter v2.2 showcase banner featuring Aurora, Dynamic Island, Cyberpunk, Brutalist, and Liquid Glass notification styles](https://raw.githubusercontent.com/goutam2597/snackbar_flutter/main/screenshots/banner.png)
 
-A lightweight, zero-dependency Flutter package with **36 snackbar styles** — from restrained **single-line native iOS & Material snackbars** for everyday production apps to glassmorphism, aurora, dynamic island, cyberpunk, neo-brutalist, neon, and pixel art.
+**`snackbar_flutter`** is a customizable Flutter **snackbar, toast, and notification** package with **36 pre-built styles** — from restrained **single-line native iOS & Material snackbars** (42–48px) to circular **undo countdown timers**, true **`BackdropFilter` glassmorphism**, aurora, dynamic island, cyberpunk, neo-brutalist, neon, and pixel art. Works across **Android, iOS, Web (Wasm-ready), Windows, macOS, and Linux**.
 
 [![Live Demo](https://img.shields.io/badge/Live-Demo-0F172A?style=for-the-badge&logo=flutter)](https://snackbar.monomarket.site/)
 [![pub package](https://img.shields.io/pub/v/snackbar_flutter.svg?style=for-the-badge&color=10B981)](https://pub.dev/packages/snackbar_flutter)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
+[![pub points](https://img.shields.io/pub/points/snackbar_flutter?style=for-the-badge&color=2563EB)](https://pub.dev/packages/snackbar_flutter/score)
+[![pub likes](https://img.shields.io/pub/likes/snackbar_flutter?style=for-the-badge&color=EC4899)](https://pub.dev/packages/snackbar_flutter/score)
+[![downloads](https://img.shields.io/pub/dm/snackbar_flutter?style=for-the-badge&color=8B5CF6)](https://pub.dev/packages/snackbar_flutter/score)
+[![License: MIT](https://img.shields.io/badge/License-MIT-334155.svg?style=for-the-badge)](LICENSE)
 
 ---
 
@@ -60,7 +63,7 @@ Regular, compact everyday sizes for iOS & Android apps:
 
 ```yaml
 dependencies:
-  snackbar_flutter: ^2.1.1
+  snackbar_flutter: ^2.2.0
 ```
 
 Or run:
@@ -279,6 +282,28 @@ CustomSnackBar.show(
 | `titleFontSize` / `messageFontSize` | `double?` | style default | Custom font sizes |
 | `titleFontWeight` / `messageFontWeight` | `FontWeight?` | style default | Custom font weights |
 | `customBuilder` | `Widget Function(...)?` | `null` | Full custom widget builder |
+
+---
+
+## ❓ FAQ & Common Flutter Use Cases
+
+**How do I show a native single-line iOS-style toast in Flutter?**  
+Use `SnackBarStyle.iosToast` for a compact frosted pill (~40px height) with crisp single-line typography and minimal shadow.
+
+**How do I add a Gmail-style undo countdown timer snackbar in Flutter?**  
+Set `showCountdown: true`, `actionLabel: 'UNDO'`, `dismissOnAction: true`, and pass `onCountdownComplete` — the callback fires only if the timer expires without user action.
+
+**How do I stack multiple snackbars or replace the previous one?**  
+By default `replaceExisting: true` replaces the active overlay. Set `replaceExisting: false` to neatly stack multiple notifications, and call `CustomSnackBar.dismissAll()` to clear them.
+
+**Can I preview snackbar styles inline without showing an overlay?**  
+Yes — use `SnackBarView(...)` anywhere in your widget tree (settings screens, style pickers, cards, or golden tests).
+
+**How do I render a real glassmorphism snackbar in Flutter?**  
+Use `SnackBarStyle.frosted`, `SnackBarStyle.glass`, or `SnackBarStyle.ios` — all three use real `BackdropFilter` blur with subtle specular borders.
+
+**Does `snackbar_flutter` support Flutter Web and Wasm?**  
+Yes — it supports Android, iOS, Web (Wasm-ready), macOS, Windows, and Linux. Try all 36 styles live at [snackbar.monomarket.site](https://snackbar.monomarket.site/).
 
 ---
 

@@ -1,9 +1,27 @@
 name: snackbar_flutter
-description: Customizable Flutter snackbar package with 36 styles including native iOS and Material single-line toasts, undo countdown timer, glassmorphism, and previews.
-version: 2.1.1
-homepage: https://github.com/goutam2597/snackbar_flutter
+description: Flutter snackbar, toast, and notification package with 36 styles including native iOS & Material single-line alerts, undo countdown timer, glassmorphism, and previews.
+version: 2.2.0
+homepage: https://snackbar.monomarket.site/
 repository: https://github.com/goutam2597/snackbar_flutter
 issue_tracker: https://github.com/goutam2597/snackbar_flutter/issues
+documentation: https://snackbar.monomarket.site/
+
+topics:
+  - snackbar
+  - toast
+  - notification
+  - ui
+  - widgets
+
+screenshots:
+  - description: 'Snackbar Flutter v2.2 banner showcasing Aurora, Dynamic Island, Cyberpunk, Brutalist, and Liquid Glass styles.'
+    path: screenshots/banner.png
+  - description: 'Pixel 7 Pro live undo countdown timer overlay with native iOS and Material single-line styles.'
+    path: screenshots/device_overlay.png
+  - description: 'Regular native single-line iOS and Material snackbar sizes (42px to 48px).'
+    path: screenshots/styles_native.png
+  - description: '8 modern styles including Aurora, Dynamic Island, Cyberpunk, Brutalist, Spotlight, Progress Bar, Ribbon, and Timeline.'
+    path: screenshots/styles_modern.png
 
 environment:
   sdk: ^3.13.0

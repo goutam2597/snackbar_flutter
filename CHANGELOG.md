@@ -1,3 +1,13 @@
+## 2.2.0
+
+* **SEO, Discovery & pub.dev Visibility:**
+  - Added 5 pub.dev discovery `topics`: `snackbar`, `toast`, `notification`, `ui`, `widgets`.
+  - Added `screenshots` metadata in `pubspec.yaml` so pub.dev displays a visual gallery and search preview card.
+  - Optimized package `description` (167 chars) with high-signal Flutter search terms (`snackbar`, `toast`, `notification`, `iOS`, `Material`, `undo countdown timer`, `glassmorphism`).
+  - Pointed `homepage` and `documentation` to the live interactive demo at `https://snackbar.monomarket.site/` (verified HTTP 200 OK).
+  - Added full web SEO metadata (`meta` description/keywords/canonical/robots, Open Graph, Twitter Card, `og-image.png`, JSON-LD `SoftwareApplication`, `<noscript>` fallback, `robots.txt`, and `sitemap.xml`).
+  - Enhanced `README.md` with pub points (`160/160`), likes, and downloads badges, descriptive image alt text, and an SEO-friendly FAQ section.
+
 ## 2.1.1
 
 * **Pub.dev Score 160/160 Fixes:**

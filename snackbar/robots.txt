@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://snackbar.monomarket.site/sitemap.xml

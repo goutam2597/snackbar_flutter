@@ -375,7 +375,7 @@ class _SnackBarCatalogPageState extends State<SnackBarCatalogPage> {
             ),
             const SizedBox(width: 8),
             Text(
-              '2.1.0',
+              '2.2.0',
               style: TextStyle(
                 fontSize: 12,
                 fontWeight: FontWeight.w500,
