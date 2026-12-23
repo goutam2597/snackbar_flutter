@@ -1,184 +1,88 @@
 import 'package:flutter/material.dart';
 import '../enums/snackbar_style.dart';
-import 'all_styles.dart';
+import 'core_styles.dart';
+import 'fx_styles.dart';
+import 'layout_styles.dart';
+import 'modern_styles.dart';
+import 'native_styles.dart';
+import 'snackbar_style_config.dart';
 
-/// Factory class to build different snackbar styles
+/// Factory dispatching each [SnackBarStyle] to its redesigned builder.
 class StyleFactory {
-  static Widget buildStyle({
-    required SnackBarStyle style,
-    required String message,
-    required String title,
-    required Color color,
-    required IconData icon,
-    String? actionLabel,
-    VoidCallback? onActionPressed,
-    Color? titleColor,
-    Color? messageColor,
-    double? titleFontSize,
-    double? messageFontSize,
-    FontWeight? titleFontWeight,
-    FontWeight? messageFontWeight,
-  }) {
+  static Widget buildStyle(SnackBarStyle style, SnackBarStyleConfig config) {
     switch (style) {
       case SnackBarStyle.classic:
-        return AllStyles.buildClassic(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-          actionLabel: actionLabel,
-          onActionPressed: onActionPressed,
-        );
+        return CoreStyles.classic(config);
       case SnackBarStyle.frosted:
-        return AllStyles.buildFrosted(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return CoreStyles.frosted(config);
       case SnackBarStyle.minimal:
-        return AllStyles.buildMinimal(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return CoreStyles.minimal(config);
       case SnackBarStyle.gradient:
-        return AllStyles.buildGradient(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return CoreStyles.gradient(config);
       case SnackBarStyle.floating:
-        return AllStyles.buildFloating(
-          message: message,
-          color: color,
-          icon: icon,
-        );
+        return CoreStyles.floating(config);
       case SnackBarStyle.material:
-        return AllStyles.buildMaterial(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return CoreStyles.material(config);
       case SnackBarStyle.ios:
-        return AllStyles.buildIOS(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return CoreStyles.ios(config);
       case SnackBarStyle.outlined:
-        return AllStyles.buildOutlined(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return CoreStyles.outlined(config);
       case SnackBarStyle.compact:
-        return AllStyles.buildCompact(
-          message: message,
-          color: color,
-          icon: icon,
-        );
+        return LayoutStyles.compact(config);
       case SnackBarStyle.expanded:
-        return AllStyles.buildExpanded(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-          actionLabel: actionLabel,
-          onActionPressed: onActionPressed,
-        );
+        return LayoutStyles.expanded(config);
       case SnackBarStyle.iconOnly:
-        return AllStyles.buildIconOnly(color: color, icon: icon);
+        return LayoutStyles.iconOnly(config);
       case SnackBarStyle.neon:
-        return AllStyles.buildNeon(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return FxStyles.neon(config);
       case SnackBarStyle.neumorphic:
-        return AllStyles.buildNeumorphic(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return FxStyles.neumorphic(config);
       case SnackBarStyle.card:
-        return AllStyles.buildCard(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return LayoutStyles.card(config);
       case SnackBarStyle.pill:
-        return AllStyles.buildPill(message: message, color: color, icon: icon);
+        return LayoutStyles.pill(config);
       case SnackBarStyle.banner:
-        return AllStyles.buildBanner(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return LayoutStyles.banner(config);
       case SnackBarStyle.grunge:
-        return AllStyles.buildGrunge(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return FxStyles.grunge(config);
       case SnackBarStyle.bubble:
-        return AllStyles.buildBubble(
-          message: message,
-          color: color,
-          icon: icon,
-        );
+        return LayoutStyles.bubble(config);
       case SnackBarStyle.stripe:
-        return AllStyles.buildStripe(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return FxStyles.stripe(config);
       case SnackBarStyle.pixel:
-        return AllStyles.buildPixel(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return FxStyles.pixel(config);
       case SnackBarStyle.glass:
-        return AllStyles.buildGlass(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return FxStyles.glass(config);
       case SnackBarStyle.threeDimensional:
-        return AllStyles.build3D(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return FxStyles.threeDimensional(config);
       case SnackBarStyle.dotted:
-        return AllStyles.buildDotted(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return FxStyles.dotted(config);
       case SnackBarStyle.diagonal:
-        return AllStyles.buildDiagonal(
-          message: message,
-          title: title,
-          color: color,
-          icon: icon,
-        );
+        return LayoutStyles.diagonal(config);
+      case SnackBarStyle.brutalist:
+        return ModernStyles.brutalist(config);
+      case SnackBarStyle.cyberpunk:
+        return ModernStyles.cyberpunk(config);
+      case SnackBarStyle.dynamicIsland:
+        return ModernStyles.dynamicIsland(config);
+      case SnackBarStyle.aurora:
+        return ModernStyles.aurora(config);
+      case SnackBarStyle.ribbon:
+        return ModernStyles.ribbon(config);
+      case SnackBarStyle.timeline:
+        return ModernStyles.timeline(config);
+      case SnackBarStyle.spotlight:
+        return ModernStyles.spotlight(config);
+      case SnackBarStyle.progressBar:
+        return ModernStyles.progressBar(config);
+      case SnackBarStyle.iosToast:
+        return NativeStyles.iosToast(config);
+      case SnackBarStyle.materialSingleLine:
+        return NativeStyles.materialSingleLine(config);
+      case SnackBarStyle.nativeAlert:
+        return NativeStyles.nativeAlert(config);
+      case SnackBarStyle.slimLine:
+        return NativeStyles.slimLine(config);
     }
   }
 }

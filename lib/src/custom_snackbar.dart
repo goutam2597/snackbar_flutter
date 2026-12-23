@@ -1,14 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:snackbar_flutter/snackbar_flutter.dart';
-import 'package:snackbar_flutter/src/utils/snackbar_helpers.dart';
-import 'package:snackbar_flutter/src/widgets/snackbar_widget.dart';
+import 'enums/dismiss_direction.dart';
+import 'enums/snackbar_position.dart';
+import 'enums/snackbar_style.dart';
+import 'enums/snackbar_type.dart';
+import 'utils/snackbar_helpers.dart';
+import 'widgets/snackbar_widget.dart';
 
-/// Main CustomSnackBar class with static methods to show snackbars
+/// Main CustomSnackBar API for displaying highly customizable animated
+/// snackbar notifications with 32 pre-built styles.
 class CustomSnackBar {
-  // Store the current overlay entry to manage single snackbar
+  static final List<OverlayEntry> _activeEntries = [];
   static OverlayEntry? _currentOverlayEntry;
 
-  /// Show a snackbar with specified parameters
+  /// Returns `true` when at least one snackbar is currently displayed.
+  static bool get isShowing => _activeEntries.any((entry) => entry.mounted);
+
+  /// Show a snackbar overlay with the specified configuration.
   static void show({
     required BuildContext context,
     required String message,
@@ -23,20 +30,22 @@ class CustomSnackBar {
     String? actionLabel,
     VoidCallback? onActionPressed,
     bool dismissible = true,
+    bool showCloseButton = false,
+    bool showProgressBar = false,
+    String? timestamp,
     double? width,
     EdgeInsets? margin,
-    bool replaceExisting =
-        true, // যদি true হয়, পুরাতন snackbar remove করে নতুন দেখাবে
-    SnackBarDismissDirection dismissDirection =
-        SnackBarDismissDirection.any, // Dismiss direction
-    Color? titleColor, // Custom title text color
-    Color? messageColor, // Custom message text color
-    double? titleFontSize, // Custom title font size
-    double? messageFontSize, // Custom message font size
-    FontWeight? titleFontWeight, // Custom title font weight
-    FontWeight? messageFontWeight, // Custom message font weight
+    double? borderRadius,
+    bool replaceExisting = true,
+    SnackBarDismissDirection dismissDirection = SnackBarDismissDirection.any,
+    Color? titleColor,
+    Color? messageColor,
+    double? titleFontSize,
+    double? messageFontSize,
+    FontWeight? titleFontWeight,
+    FontWeight? messageFontWeight,
     Widget Function(BuildContext, String, String, Color, IconData)?
-    customBuilder, // Full custom builder
+    customBuilder,
   }) {
     final colors = customColor ?? SnackBarHelpers.getColors(type);
     final icon = customIcon ?? SnackBarHelpers.getIcon(type);
@@ -44,13 +53,17 @@ class CustomSnackBar {
 
     final overlay = Overlay.of(context);
 
-    // যদি replaceExisting true এবং আগে থেকে snackbar থাকে, তাহলে remove করো
-    if (replaceExisting && _currentOverlayEntry != null) {
-      if (_currentOverlayEntry!.mounted) {
-        _currentOverlayEntry!.remove();
-      }
-      _currentOverlayEntry = null;
+    // Clean up any stale unmounted entries
+    _activeEntries.removeWhere((entry) => !entry.mounted);
+
+    if (replaceExisting) {
+      dismissAll();
     }
+
+    // Offset multiple stacked snackbars so they stay visible instead of overlapping
+    final double stackOffset = replaceExisting
+        ? 0.0
+        : (_activeEntries.length * 10.0).clamp(0.0, 40.0);
 
     late OverlayEntry overlayEntry;
 
@@ -68,8 +81,13 @@ class CustomSnackBar {
         actionLabel: actionLabel,
         onActionPressed: onActionPressed,
         dismissible: dismissible,
+        showCloseButton: showCloseButton,
+        showProgressBar: showProgressBar,
+        timestamp: timestamp,
         width: width,
         margin: margin,
+        borderRadius: borderRadius,
+        stackOffset: stackOffset,
         dismissDirection: dismissDirection,
         titleColor: titleColor,
         messageColor: messageColor,
@@ -82,34 +100,43 @@ class CustomSnackBar {
           if (overlayEntry.mounted) {
             overlayEntry.remove();
           }
-          // Clean up the reference
+          _activeEntries.remove(overlayEntry);
           if (_currentOverlayEntry == overlayEntry) {
-            _currentOverlayEntry = null;
+            _currentOverlayEntry = _activeEntries.isNotEmpty
+                ? _activeEntries.last
+                : null;
           }
         },
       ),
     );
 
-    // Store current overlay entry
+    _activeEntries.add(overlayEntry);
     _currentOverlayEntry = overlayEntry;
     overlay.insert(overlayEntry);
-
-    Future.delayed(duration, () {
-      if (overlayEntry.mounted) {
-        overlayEntry.remove();
-      }
-      // Clean up the reference
-      if (_currentOverlayEntry == overlayEntry) {
-        _currentOverlayEntry = null;
-      }
-    });
   }
 
-  /// Manually dismiss the current snackbar
+  /// Manually dismiss the most recently shown snackbar.
   static void dismiss() {
-    if (_currentOverlayEntry != null && _currentOverlayEntry!.mounted) {
-      _currentOverlayEntry!.remove();
-      _currentOverlayEntry = null;
+    if (_currentOverlayEntry != null) {
+      if (_currentOverlayEntry!.mounted) {
+        _currentOverlayEntry!.remove();
+      }
+      _activeEntries.remove(_currentOverlayEntry);
+      _currentOverlayEntry = _activeEntries.isNotEmpty
+          ? _activeEntries.last
+          : null;
+    }
+  }
+
+  /// Manually dismiss all currently visible snackbars.
+  static void dismissAll() {
+    final snapshot = List<OverlayEntry>.from(_activeEntries);
+    _activeEntries.clear();
+    _currentOverlayEntry = null;
+    for (final entry in snapshot) {
+      if (entry.mounted) {
+        entry.remove();
+      }
     }
   }
 }

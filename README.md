@@ -1,51 +1,69 @@
 # Snackbar Flutter
 
-A highly customizable Flutter package for displaying beautiful snackbar notifications with **24 different pre-built styles**. From classic designs to modern glassmorphism, neon effects, and pixel art - this package has it all!
+![Snackbar Flutter v2.0 Banner](https://raw.githubusercontent.com/goutam2597/snackbar_flutter/main/screenshots/banner.png)
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-blue?style=for-the-badge&logo=flutter)](https://goutam.uk/snackbar_flutter/)
+A lightweight, zero-dependency Flutter package with **36 snackbar styles** — from restrained **single-line native iOS & Material snackbars** for everyday production apps to glassmorphism, aurora, dynamic island, cyberpunk, neo-brutalist, neon, and pixel art.
 
-## 🎯 Try it Live!
+[![Live Demo](https://img.shields.io/badge/Live-Demo-0F172A?style=for-the-badge&logo=flutter)](https://snackbar.monomarket.site/)
+[![pub package](https://img.shields.io/pub/v/snackbar_flutter.svg?style=for-the-badge&color=10B981)](https://pub.dev/packages/snackbar_flutter)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
-**[👉 Click here for Interactive Demo](https://goutam.uk/snackbar_flutter/)**
+---
 
-Test all 24 snackbar styles in your browser! The demo includes:
-- 📱 iPhone 17 Pro Max frame preview
-- 🎨 Real-time style switching
-- 🎭 Customizable colors, positions, and dismiss directions
-- ⚙️ All configuration options
+## ✨ What's New in v2.0.0
 
-## ✨ Features
+- **4 Native Single-Line Styles** (`iosToast`, `materialSingleLine`, `nativeAlert`, `slimLine`) — regular everyday heights (40–48px) for clean, understated apps.
+- **All 24 Existing Styles Completely Redesigned** — real `BackdropFilter` blur on `frosted`, `glass`, and `ios`; true content-hugging `compact`, `pill`, and `iconOnly`; smooth Bezier bubble tail; stepped 8-bit pixel frame; distressed grunge texture; halftone dot fade; edge-to-edge banner; unclipped diagonal outer shadow.
+- **8 Brand-New Modern Styles** (`aurora`, `dynamicIsland`, `cyberpunk`, `brutalist`, `spotlight`, `progressBar`, `ribbon`, `timeline`).
+- **New `SnackBarView` Widget** — render any style inline anywhere (galleries, cards, settings previews) with no `Overlay` required.
+- **Live Countdown Progress Bar & Close Button** — `showProgressBar: true`, `showCloseButton: true`, `timestamp`, `borderRadius`.
+- **Smart Contrast Adaptation** — `SnackBarType.light` automatically switches to crisp dark ink across all styles.
+- **Multi-Snackbar Stacking** — `replaceExisting: false` neatly stacks notifications instead of overlapping.
+- **Fixed All v1 Bugs** — typography overrides (`titleColor`, `messageColor`, `titleFontSize`, `messageFontSize`, `titleFontWeight`, `messageFontWeight`) now apply across every style, cancelable auto-dismiss `Timer`, stable `Dismissible` keys, and safe-area-aware margins.
 
-- 🎨 **24+ Pre-built Styles**: Classic, Frosted, Minimal, Gradient, Floating, Material You, iOS, Outlined, Compact, Expanded, Icon Only, Neon, Neumorphic, Card, Pill, Banner, Grunge, Bubble, Striped, Pixel, Glass, 3D, Dotted, and Diagonal
-- 🎯 **10 Built-in Types**: Success, Error, Warning, Info, Primary, Secondary, Dark, Light, Gradient, and Custom
-- 📍 **Flexible Positioning**: Top or Bottom
-- 🎭 **Smooth Animations**: Slide, fade, and scale animations
-- 👆 **Interactive**: Dismissible by swipe (left, right, top, bottom, any direction), tap callbacks, and action buttons
-- 🎨 **Fully Customizable**: Custom colors, icons, titles, messages, fonts, and complete custom builders
-- 🎨 **Text Customization**: Custom title & message colors, font sizes, and font weights
-- 🚀 **Easy to Use**: Simple one-line implementation
-- ⚡ **Lightweight**: No external dependencies except Flutter
-- 🌐 **Live Demo**: Interactive web demo available at [goutam.uk/snackbar_flutter](https://goutam.uk/snackbar_flutter/)
-- 📦 **Repository**: [GitHub](https://github.com/goutam2597/snackbar_flutter)
+---
 
-## 📱 Demo
+## 📱 Real Device Preview (Pixel 7 Pro)
 
-**[🌐 Try the Interactive Web Demo](https://goutam.uk/snackbar_flutter/)**
+| Light Catalog (Native Single-Line) | Live `iosToast` Overlay | Dark Mode (Modern) | Dark Mode (Effects) |
+|:---:|:---:|:---:|:---:|
+| ![Light Catalog](https://raw.githubusercontent.com/goutam2597/snackbar_flutter/main/screenshots/device_gallery.png) | ![Live iOS Toast Overlay](https://raw.githubusercontent.com/goutam2597/snackbar_flutter/main/screenshots/device_overlay.png) | ![Dark Mode Modern](https://raw.githubusercontent.com/goutam2597/snackbar_flutter/main/screenshots/device_dark.png) | ![Dark Mode Effects](https://raw.githubusercontent.com/goutam2597/snackbar_flutter/main/screenshots/device_effects.png) |
 
-Preview all 24 styles with iPhone frame, real-time customization, and all configuration options!
+---
+
+## 🎨 Visual Gallery (All 36 Styles)
+
+### Native Single-Line Styles (33–36)
+Regular, compact everyday sizes for iOS & Android apps:
+![Native Single-Line Styles](https://raw.githubusercontent.com/goutam2597/snackbar_flutter/main/screenshots/styles_native.png)
+
+### Core Styles (1–8)
+![Core Styles](https://raw.githubusercontent.com/goutam2597/snackbar_flutter/main/screenshots/styles_core.png)
+
+### New Modern Styles (25–32)
+![Modern v2.0 Styles](https://raw.githubusercontent.com/goutam2597/snackbar_flutter/main/screenshots/styles_modern.png)
+
+### Effect & Texture Styles
+![Effect and Texture Styles](https://raw.githubusercontent.com/goutam2597/snackbar_flutter/main/screenshots/styles_fx.png)
+
+### Layout & Shape Styles
+![Layout and Shape Styles](https://raw.githubusercontent.com/goutam2597/snackbar_flutter/main/screenshots/styles_layout.png)
+
+### 10 Built-in Types
+![10 Built-in Types](https://raw.githubusercontent.com/goutam2597/snackbar_flutter/main/screenshots/types_showcase.png)
+
+---
 
 ## 🚀 Getting Started
 
 ### Installation
 
-Add this to your package's `pubspec.yaml` file:
-
 ```yaml
 dependencies:
-  snackbar_flutter: ^0.0.1
+  snackbar_flutter: ^2.0.0
 ```
 
-Or install it from the command line:
+Or run:
 
 ```bash
 flutter pub add snackbar_flutter
@@ -57,79 +75,127 @@ flutter pub add snackbar_flutter
 import 'package:snackbar_flutter/snackbar_flutter.dart';
 ```
 
+---
+
 ## 📖 Usage
 
-### Basic Usage
+### Everyday Single-Line Native Toast (iOS Size)
 
 ```dart
 CustomSnackBar.show(
   context: context,
-  message: 'This is a success message!',
+  message: 'Link copied to clipboard',
   type: SnackBarType.success,
-  style: SnackBarStyle.classic,
+  style: SnackBarStyle.iosToast,
 );
 ```
 
-### With All Options
+### Standard Material Single-Line Snackbar
 
 ```dart
 CustomSnackBar.show(
   context: context,
-  message: 'Your profile has been updated successfully!',
-  type: SnackBarType.success,
-  style: SnackBarStyle.gradient,
-  position: SnackBarPosition.top,
-  duration: const Duration(seconds: 4),
-  title: 'Profile Updated',
-  customIcon: Icons.person,
-  customColor: Colors.purple,
-  onTap: () {
-    print('Snackbar tapped!');
-  },
+  message: 'Message archived',
+  style: SnackBarStyle.materialSingleLine,
   actionLabel: 'UNDO',
   onActionPressed: () {
-    print('Action button pressed!');
+    // Undo logic
   },
-  dismissible: true,
-  width: 350,
-  margin: EdgeInsets.all(20),
-  replaceExisting: true, // Only one snackbar at a time
-  dismissDirection: SnackBarDismissDirection.left, // Dismiss by swiping left
-  titleColor: Colors.white,
-  messageColor: Colors.white70,
-  titleFontSize: 16,
-  messageFontSize: 14,
-  titleFontWeight: FontWeight.bold,
-  messageFontWeight: FontWeight.normal,
 );
 ```
 
-### With Custom Builder (Full Control)
+### Full Options Example
 
 ```dart
 CustomSnackBar.show(
   context: context,
-  message: 'Custom message',
-  title: 'Custom title',
+  title: 'Deployment Complete',
+  message: 'Version 2.0.0 is now live across all regions.',
+  type: SnackBarType.success,
+  style: SnackBarStyle.progressBar,
+  position: SnackBarPosition.top,
+  duration: const Duration(seconds: 4),
+  showProgressBar: true,
+  showCloseButton: true,
+  timestamp: 'now',
+  borderRadius: 16,
+  actionLabel: 'VIEW',
+  onActionPressed: () {},
+  onTap: () {},
+  dismissible: true,
+  dismissDirection: SnackBarDismissDirection.any,
+  replaceExisting: true,
+  customIcon: Icons.rocket_launch_rounded,
+  customColor: const Color(0xFF10B981),
+  titleColor: const Color(0xFF0F172A),
+  messageColor: const Color(0xFF475569),
+  titleFontSize: 15,
+  messageFontSize: 13,
+  titleFontWeight: FontWeight.w700,
+  messageFontWeight: FontWeight.w400,
+);
+```
+
+### Inline Preview Widget (No Overlay Required)
+
+```dart
+const SnackBarView(
+  title: 'Aurora',
+  message: 'Render any style directly inside lists, cards, or previews.',
+  type: SnackBarType.primary,
+  style: SnackBarStyle.aurora,
+  actionLabel: 'VIEW',
+);
+```
+
+### Stacking & Manual Dismiss
+
+```dart
+// Allow multiple snackbars stacked neatly
+CustomSnackBar.show(
+  context: context,
+  message: 'Uploading photo 1...',
+  replaceExisting: false,
+);
+
+CustomSnackBar.show(
+  context: context,
+  message: 'Uploading photo 2...',
+  replaceExisting: false,
+);
+
+// Dismiss most recent
+CustomSnackBar.dismiss();
+
+// Dismiss all active snackbars
+CustomSnackBar.dismissAll();
+
+// Check if any snackbar is visible
+final bool visible = CustomSnackBar.isShowing;
+```
+
+### Custom Builder (Full Control)
+
+```dart
+CustomSnackBar.show(
+  context: context,
+  message: 'Custom notification',
+  title: 'Custom',
   customBuilder: (context, title, message, color, icon) {
     return Container(
-      padding: EdgeInsets.all(16),
+      padding: const EdgeInsets.all(14),
       decoration: BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(12),
-        boxShadow: [BoxShadow(blurRadius: 10, color: Colors.black26)],
       ),
       child: Row(
         children: [
           Icon(icon, color: Colors.white),
-          SizedBox(width: 12),
+          const SizedBox(width: 10),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-                Text(message, style: TextStyle(color: Colors.white70)),
-              ],
+            child: Text(
+              message,
+              style: const TextStyle(color: Colors.white, decoration: TextDecoration.none),
             ),
           ),
         ],
@@ -139,361 +205,73 @@ CustomSnackBar.show(
 );
 ```
 
-## 🎨 Available Styles
+---
 
-### 1. Classic
-Traditional filled design with icon and title
-```dart
-style: SnackBarStyle.classic
-```
+## 🎛️ All 36 Styles
 
-### 2. Frosted Glass
-Modern glassmorphism effect
-```dart
-style: SnackBarStyle.frosted
-```
+| Category | Styles |
+|---|---|
+| **Native Single-Line** | `iosToast`, `materialSingleLine`, `nativeAlert`, `slimLine` |
+| **Core** | `classic`, `frosted`, `minimal`, `gradient`, `floating`, `material`, `ios`, `outlined` |
+| **Modern (New v2.0)** | `aurora`, `dynamicIsland`, `cyberpunk`, `brutalist`, `spotlight`, `progressBar`, `ribbon`, `timeline` |
+| **Effects** | `neon`, `glass`, `neumorphic`, `pixel`, `grunge`, `stripe`, `threeDimensional`, `dotted` |
+| **Layouts** | `compact`, `pill`, `iconOnly`, `card`, `expanded`, `banner`, `bubble`, `diagonal` |
 
-### 3. Minimal
-Clean design with left border accent
-```dart
-style: SnackBarStyle.minimal
-```
+---
 
-### 4. Gradient
-Beautiful gradient background
-```dart
-style: SnackBarStyle.gradient
-```
+## 🎯 Built-in Types (10)
 
-### 5. Floating
-Elevated with prominent shadow
-```dart
-style: SnackBarStyle.floating
-```
+`success`, `error`, `warning`, `info`, `primary`, `secondary`, `dark`, `light`, `gradient`, `custom`
 
-### 6. Material You
-Google Material Design 3 style
-```dart
-style: SnackBarStyle.material
-```
-
-### 7. iOS Style
-Apple iOS notification style
-```dart
-style: SnackBarStyle.ios
-```
-
-### 8. Outlined
-Transparent with colored border
-```dart
-style: SnackBarStyle.outlined
-```
-
-### 9. Compact
-Single-line minimal space
-```dart
-style: SnackBarStyle.compact
-```
-
-### 10. Expanded
-Large with action button support
-```dart
-style: SnackBarStyle.expanded
-```
-
-### 11. Icon Only
-Just the icon, no text container
-```dart
-style: SnackBarStyle.iconOnly
-```
-
-### 12. Neon Glow
-Glowing neon effect
-```dart
-style: SnackBarStyle.neon
-```
-
-### 13. Neumorphic
-Soft 3D neumorphic design
-```dart
-style: SnackBarStyle.neumorphic
-```
-
-### 14. Card
-Material card with elevation
-```dart
-style: SnackBarStyle.card
-```
-
-### 15. Pill
-Rounded pill shape
-```dart
-style: SnackBarStyle.pill
-```
-
-### 16. Banner
-Full-width banner style
-```dart
-style: SnackBarStyle.banner
-```
-
-### 17. Grunge
-Bold textured appearance
-```dart
-style: SnackBarStyle.grunge
-```
-
-### 18. Bubble
-Chat bubble with tail
-```dart
-style: SnackBarStyle.bubble
-```
-
-### 19. Striped
-Diagonal stripe pattern
-```dart
-style: SnackBarStyle.stripe
-```
-
-### 20. Pixel Art
-Retro pixel game style
-```dart
-style: SnackBarStyle.pixel
-```
-
-### 21. Glass
-Advanced glassmorphism
-```dart
-style: SnackBarStyle.glass
-```
-
-### 22. 3D Effect
-Three-dimensional shadow
-```dart
-style: SnackBarStyle.threeDimensional
-```
-
-### 23. Dotted
-Polka dot pattern
-```dart
-style: SnackBarStyle.dotted
-```
-
-### 24. Diagonal Cut
-Angular diagonal edges
-```dart
-style: SnackBarStyle.diagonal
-```
-
-## 🎯 Types
-
-Choose from 10 predefined types, each with its own color and icon:
-
-```dart
-SnackBarType.success   // Green - Checkmark
-SnackBarType.error     // Red - Error icon
-SnackBarType.warning   // Orange - Warning icon
-SnackBarType.info      // Blue - Info icon
-SnackBarType.primary   // Purple - Star icon
-SnackBarType.secondary // Gray - Notification icon
-SnackBarType.dark      // Dark gray - Dark mode icon
-SnackBarType.light     // Light gray - Light mode icon
-SnackBarType.gradient  // Purple gradient - Gradient icon
-SnackBarType.custom    // Blue - Custom widget icon
-```
-
-## 📍 Positioning
-
-```dart
-SnackBarPosition.top     // Display at top of screen
-SnackBarPosition.bottom  // Display at bottom of screen (default)
-```
+---
 
 ## ⚙️ Parameters
 
 | Parameter | Type | Default | Description |
-|-----------|------|---------|-------------|
-| `context` | `BuildContext` | **required** | Build context |
-| `message` | `String` | **required** | Snackbar message text |
-| `type` | `SnackBarType` | `info` | Type of snackbar (affects color/icon) |
-| `style` | `SnackBarStyle` | `classic` | Visual style of the snackbar |
-| `position` | `SnackBarPosition` | `bottom` | Position on screen |
-| `duration` | `Duration` | `3 seconds` | How long to display |
-| `title` | `String?` | `null` | Optional title (auto-generated from type if null) |
-| `customIcon` | `IconData?` | `null` | Custom icon (overrides type icon) |
-| `customColor` | `Color?` | `null` | Custom color (overrides type color) |
-| `onTap` | `VoidCallback?` | `null` | Callback when snackbar is tapped |
-| `actionLabel` | `String?` | `null` | Label for action button |
-| `onActionPressed` | `VoidCallback?` | `null` | Callback for action button |
-| `dismissible` | `bool` | `true` | Allow swipe to dismiss |
-| `width` | `double?` | `null` | Custom width (uses screen width if null) |
-| `margin` | `EdgeInsets?` | `null` | Custom margin |
-| `replaceExisting` | `bool` | `true` | Replace existing snackbar (prevents multiple) |
+|---|---|---|---|
+| `context` | `BuildContext` | **required** | Build context with an `Overlay` |
+| `message` | `String` | **required** | Body text |
+| `type` | `SnackBarType` | `info` | Preset color & icon theme |
+| `style` | `SnackBarStyle` | `classic` | Visual style (36 options) |
+| `position` | `SnackBarPosition` | `bottom` | `top` or `bottom` |
+| `duration` | `Duration` | `3s` | Display duration before auto-dismiss |
+| `title` | `String?` | auto | Optional header title |
+| `customIcon` | `IconData?` | `null` | Overrides type icon |
+| `customColor` | `Color?` | `null` | Overrides type color |
+| `onTap` | `VoidCallback?` | `null` | Tap callback |
+| `actionLabel` | `String?` | `null` | Optional action button label |
+| `onActionPressed` | `VoidCallback?` | `null` | Action button callback |
+| `dismissible` | `bool` | `true` | Enable swipe to dismiss |
+| `dismissDirection` | `SnackBarDismissDirection` | `any` | `left`, `right`, `top`, `bottom`, `any` |
+| `showCloseButton` | `bool` | `false` | Show trailing close icon button |
+| `showProgressBar` | `bool` | `false` | Show live countdown bar |
+| `timestamp` | `String?` | `null` | Optional timestamp (e.g. `'now'`) |
+| `width` | `double?` | `null` | Fixed width override |
+| `margin` | `EdgeInsets?` | safe-area | Custom outer margin |
+| `borderRadius` | `double?` | style default | Corner radius override |
+| `replaceExisting` | `bool` | `true` | Replace existing or stack multiple |
+| `titleColor` / `messageColor` | `Color?` | auto | Custom text colors |
+| `titleFontSize` / `messageFontSize` | `double?` | style default | Custom font sizes |
+| `titleFontWeight` / `messageFontWeight` | `FontWeight?` | style default | Custom font weights |
+| `customBuilder` | `Widget Function(...)?` | `null` | Full custom widget builder |
 
-## 🎛️ Advanced Features
-
-### Single Snackbar at a Time
-
-By default, only one snackbar is shown at a time. When you show a new snackbar, the previous one is automatically removed:
-
-```dart
-// Default behavior - replaces existing snackbar
-CustomSnackBar.show(
-  context: context,
-  message: 'First message',
-);
-
-// This will replace the first one
-CustomSnackBar.show(
-  context: context,
-  message: 'Second message',
-);
-```
-
-To allow multiple snackbars at once:
-
-```dart
-CustomSnackBar.show(
-  context: context,
-  message: 'First message',
-  replaceExisting: false, // Allow multiple
-);
-
-CustomSnackBar.show(
-  context: context,
-  message: 'Second message',
-  replaceExisting: false, // Both will show
-);
-```
-
-### Manually Dismiss Snackbar
-
-```dart
-// Show a snackbar
-CustomSnackBar.show(
-  context: context,
-  message: 'Loading...',
-);
-
-// Dismiss it programmatically
-CustomSnackBar.dismiss();
-```
-| `customIcon` | `IconData?` | `null` | Custom icon (overrides type icon) |
-| `customColor` | `Color?` | `null` | Custom color (overrides type color) |
-| `onTap` | `VoidCallback?` | `null` | Callback when snackbar is tapped |
-| `actionLabel` | `String?` | `null` | Label for action button |
-| `onActionPressed` | `VoidCallback?` | `null` | Callback for action button |
-| `dismissible` | `bool` | `true` | Allow swipe to dismiss |
-| `width` | `double?` | `null` | Custom width (uses screen width if null) |
-| `margin` | `EdgeInsets?` | `null` | Custom margin |
-
-## 📋 Examples
-
-### Success Message
-```dart
-CustomSnackBar.show(
-  context: context,
-  message: 'Changes saved successfully!',
-  type: SnackBarType.success,
-  style: SnackBarStyle.gradient,
-);
-```
-
-### Error with Action
-```dart
-CustomSnackBar.show(
-  context: context,
-  message: 'Failed to upload file',
-  type: SnackBarType.error,
-  style: SnackBarStyle.expanded,
-  actionLabel: 'RETRY',
-  onActionPressed: () {
-    // Retry upload logic
-  },
-);
-```
-
-### Warning at Top
-```dart
-CustomSnackBar.show(
-  context: context,
-  message: 'Please check your internet connection',
-  type: SnackBarType.warning,
-  style: SnackBarStyle.ios,
-  position: SnackBarPosition.top,
-);
-```
-
-### Custom Style
-```dart
-CustomSnackBar.show(
-  context: context,
-  message: 'You have a new message!',
-  style: SnackBarStyle.bubble,
-  customColor: Colors.deepPurple,
-  customIcon: Icons.mail_rounded,
-  title: 'New Message',
-);
-```
-
-### Compact Notification
-```dart
-CustomSnackBar.show(
-  context: context,
-  message: 'Copied to clipboard',
-  style: SnackBarStyle.compact,
-  type: SnackBarType.info,
-  duration: const Duration(seconds: 2),
-);
-```
+---
 
 ## 🎮 Running the Example
-
-To see all 24 styles in action:
 
 ```bash
 cd example
 flutter run
 ```
 
-The example app includes:
-- Live preview of all 24 styles
-- Interactive controls to switch between types
-- Toggle between top/bottom positions
-- Grid view with descriptions
-
-## 🤝 Contributing
-
-Contributions are welcome! If you have ideas for new styles or improvements:
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
-## 💡 Tips
-
-- Use `SnackBarStyle.compact` for quick, non-intrusive messages
-- Use `SnackBarStyle.expanded` when you need action buttons
-- Use `SnackBarStyle.ios` for a native iOS feel
-- Use `SnackBarStyle.material` for Material Design 3 apps
-- Use `SnackBarStyle.neon` or `SnackBarStyle.glass` for modern, eye-catching effects
-- Combine different types and styles for maximum customization
-
-## 🐛 Issues
-
-If you encounter any issues or have suggestions, please file them in the [issue tracker](https://github.com/yourusername/snackbar_flutter/issues).
-
-## ⭐ Show Your Support
-
-If you like this package, please give it a ⭐ on GitHub!
+The interactive web demo is live at [snackbar.monomarket.site](https://snackbar.monomarket.site/) (built inside the `snackbar/` subfolder).
 
 ---
 
-Made with ❤️ using Flutter
+## 🐛 Issues & Contributing
 
+Found a bug or have an idea? Open an issue or PR at [github.com/goutam2597/snackbar_flutter](https://github.com/goutam2597/snackbar_flutter/issues).
+
+## 📄 License
+
+MIT License — see [LICENSE](LICENSE) for details.

@@ -1,54 +1,54 @@
+## 2.0.0
+
+* **4 New Native Single-Line Styles (Everyday Production Sizes):**
+  - `iosToast` — Clean compact iOS-sized single-line toast with subtle frosted blur.
+  - `materialSingleLine` — Standard Material 3 single-line snackbar (48px height, inverse surface, inline action).
+  - `nativeAlert` — Clean single-line everyday alert (44px height) with subtle tinted fill and hairline border.
+  - `slimLine` — Ultra-minimal single-line white bar (42px height) with status dot.
+* **Complete Redesign of All 24 Existing Styles:**
+  - True `BackdropFilter` blur glassmorphism for `frosted`, `glass`, and `ios`.
+  - Automatic contrast adaptation (`isLightColor` / `onColor`) so `SnackBarType.light` is crisp and readable across every style.
+  - Authentic 8-bit beveled pixel frame (`PixelBorderPainter`), distressed ink grain (`GrungePainter`), smooth Bezier speech tail (`BubbleTailPainter`), right-to-left halftone fade (`DotPatternPainter`), full-bleed clipped stripes (`StripePainter`), and matching unclipped outer shadow for `diagonal` (`DiagonalShadowPainter`).
+  - True content-hugging layout for `compact`, `pill`, and `iconOnly`.
+  - Edge-to-edge layout for `banner`.
+  - Clean extruded lip for `threeDimensional` (removed duplicated transparent widget tree).
+* **8 New Modern Styles (36 Styles Total):**
+  - `brutalist`, `cyberpunk`, `dynamicIsland`, `aurora`, `ribbon`, `timeline`, `spotlight`, and `progressBar`.
+* **New Features & APIs:**
+  - Added `SnackBarView` standalone inline preview widget (no `Overlay` required).
+  - Added `showCloseButton`, `showProgressBar`, `timestamp`, and `borderRadius` parameters to `CustomSnackBar.show`.
+  - Added `CustomSnackBar.dismissAll()` and `CustomSnackBar.isShowing`.
+  - Automatic vertical stacking offset when `replaceExisting: false`.
+* **Bug Fixes:**
+  - Fixed custom typography parameters (`titleColor`, `messageColor`, `titleFontSize`, `messageFontSize`, `titleFontWeight`, `messageFontWeight`) which were previously ignored by `StyleFactory`.
+  - Fixed `actionLabel` / `onActionPressed` support across styles.
+  - Replaced dual `Future.delayed` race condition with a single cancelable `Timer` and fixed short-duration auto-dismiss timing.
+  - Fixed `Dismissible` losing drag state from `UniqueKey()` inside `build()`.
+  - Safe-area-aware top/bottom margins via `MediaQuery.paddingOf(context)`.
+  - Upgraded `Icons.auto_awesome_rounded` for `SnackBarType.gradient`.
+* **Example App, Icons, Web Build & Docs:**
+  - Redesigned example app with a clean monochrome catalog UI, custom Android/Web icons, and `Snackbar Flutter` branding.
+  - Upgraded example Android build to Gradle `9.5.0`, AGP `9.1.1`, and Kotlin `2.4.10` / `compilerOptions` DSL.
+  - Built web demo into `snackbar/` subfolder.
+  - Added high-DPI showcase sheets and real Pixel 7 Pro screenshots to README.
+  - Expanded test suite to cover all 36 styles, light contrast, typography overrides, short durations, stacking, actions, and `SnackBarView`.
+
 ## 1.0.2
 
-* 🎨 **UI Improvements:**
-  - Fixed web demo frame overflow - snackbar now stays within iPhone frame
-  - Made demo page fully scrollable for better UX on small screens
-  - Improved Navigator context for proper overlay rendering
-  - Removed Bengali text from example app
-  - Removed package structure from README for cleaner documentation
+* UI improvements: fixed web demo frame overflow, scrollable demo page, improved overlay context.
 
 ## 1.0.1
 
-* 🐛 **Bug Fixes:**
-  - Fixed unnecessary import in custom_snackbar.dart
-  - Applied Dart formatter to all files
-  - Improved static analysis score (50/50)
+* Bug fixes: removed unnecessary import, applied Dart formatter, improved static analysis score.
 
 ## 1.0.0
 
-* 🎉 **First stable release!**
-* ✨ **New Features:**
-  - Custom dismiss directions (left, right, top, bottom, any)
-  - Text color customization (title & message colors)
-  - Font size customization (title & message)
-  - Font weight customization (title & message)
-  - Custom builder support for complete design control
-* 📱 **Interactive Web Demo:**
-  - Live demo with iPhone 17 Pro Max frame
-  - Real-time style testing in browser
-  - All 24 styles showcased
-* 🐛 **Bug Fixes:**
-  - Fixed yellow underline issue on text widgets
-  - Improved text decoration handling
-* 📚 **Documentation:**
-  - Comprehensive README with all features
-  - Live demo link for interactive testing
-  - Complete API documentation
+* First stable release with 24 styles, custom dismiss directions, typography parameters, custom builder, and interactive web demo.
 
 ## 0.0.2
 
-* Added `replaceExisting` parameter to control multiple snackbars
-  - Default is `true` - only one snackbar at a time (previous one is removed)
-  - Set to `false` to allow multiple snackbars simultaneously
-* Added `CustomSnackBar.dismiss()` method to manually dismiss current snackbar
-* Updated example app with toggle control for replace existing feature
+* Added `replaceExisting` parameter and `CustomSnackBar.dismiss()`.
 
 ## 0.0.1
 
-* Initial release with 24 different snackbar styles
-* 10 predefined types (Success, Error, Warning, Info, Primary, Secondary, Dark, Light, Gradient, Custom)
-* Flexible positioning (Top/Bottom)
-* Smooth animations (slide, fade, scale)
-* Interactive features (dismissible, tap callbacks, action buttons)
-* Fully customizable (colors, icons, titles, messages)
-* Lightweight with no external dependencies
+* Initial release with 24 snackbar styles and 10 types.

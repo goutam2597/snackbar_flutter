@@ -49,7 +49,7 @@ class SnackBarHelpers {
       case SnackBarType.light:
         return Icons.light_mode_rounded;
       case SnackBarType.gradient:
-        return Icons.gradient_rounded;
+        return Icons.auto_awesome_rounded;
       case SnackBarType.custom:
         return Icons.widgets_rounded;
     }

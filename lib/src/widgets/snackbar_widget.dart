@@ -1,11 +1,13 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
-import '../enums/snackbar_type.dart';
+import '../enums/dismiss_direction.dart' show SnackBarDismissDirection;
 import '../enums/snackbar_position.dart';
 import '../enums/snackbar_style.dart';
-import '../enums/dismiss_direction.dart' show SnackBarDismissDirection;
+import '../enums/snackbar_type.dart';
+import '../styles/snackbar_style_config.dart';
 import '../styles/style_factory.dart';
 
-/// Main widget for rendering the snackbar
+/// Main animated overlay widget for rendering a snackbar.
 class SnackBarWidget extends StatefulWidget {
   final String message;
   final String title;
@@ -20,8 +22,13 @@ class SnackBarWidget extends StatefulWidget {
   final String? actionLabel;
   final VoidCallback? onActionPressed;
   final bool dismissible;
+  final bool showCloseButton;
+  final bool showProgressBar;
+  final String? timestamp;
   final double? width;
   final EdgeInsets? margin;
+  final double? borderRadius;
+  final double stackOffset;
   final SnackBarDismissDirection dismissDirection;
   final Color? titleColor;
   final Color? messageColor;
@@ -47,8 +54,13 @@ class SnackBarWidget extends StatefulWidget {
     this.actionLabel,
     this.onActionPressed,
     required this.dismissible,
+    this.showCloseButton = false,
+    this.showProgressBar = false,
+    this.timestamp,
     this.width,
     this.margin,
+    this.borderRadius,
+    this.stackOffset = 0,
     this.dismissDirection = SnackBarDismissDirection.any,
     this.titleColor,
     this.messageColor,
@@ -64,65 +76,82 @@ class SnackBarWidget extends StatefulWidget {
 }
 
 class _SnackBarWidgetState extends State<SnackBarWidget>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<Offset> _slideAnimation;
-  late Animation<double> _fadeAnimation;
-  late Animation<double> _scaleAnimation;
+    with TickerProviderStateMixin {
+  late final AnimationController _controller;
+  late final AnimationController _progressController;
+  late final Animation<Offset> _slideAnimation;
+  late final Animation<double> _fadeAnimation;
+  late final Animation<double> _scaleAnimation;
+  final Key _dismissibleKey = UniqueKey();
+  Timer? _autoDismissTimer;
   bool _isDismissed = false;
 
   @override
   void initState() {
     super.initState();
+    const animDuration = Duration(milliseconds: 360);
+
     _controller = AnimationController(
-      duration: const Duration(milliseconds: 400),
+      duration: animDuration,
+      reverseDuration: const Duration(milliseconds: 260),
       vsync: this,
     );
 
-    final begin = widget.position == SnackBarPosition.top
-        ? const Offset(0, -1)
-        : const Offset(0, 1);
+    _progressController = AnimationController(
+      duration: widget.duration,
+      vsync: this,
+    )..reverse(from: 1.0);
 
-    _slideAnimation = Tween<Offset>(
-      begin: begin,
-      end: Offset.zero,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
+    final begin = widget.position == SnackBarPosition.top
+        ? const Offset(0, -1.05)
+        : const Offset(0, 1.05);
+
+    _slideAnimation = Tween<Offset>(begin: begin, end: Offset.zero).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Curves.easeOutCubic,
+        reverseCurve: Curves.easeInCubic,
+      ),
+    );
 
     _fadeAnimation = Tween<double>(
       begin: 0.0,
       end: 1.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeIn));
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOut));
 
-    _scaleAnimation = Tween<double>(
-      begin: 0.8,
-      end: 1.0,
-    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutBack));
+    _scaleAnimation = Tween<double>(begin: 0.92, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Curves.easeOutBack,
+        reverseCurve: Curves.easeIn,
+      ),
+    );
 
     _controller.forward();
 
-    Future.delayed(widget.duration - const Duration(milliseconds: 400), () {
-      if (mounted && !_isDismissed) {
-        _controller.reverse().then((_) {
-          if (mounted && !_isDismissed) {
-            widget.onDismiss();
-          }
-        });
+    const reverseMs = 260;
+    final waitDuration = widget.duration.inMilliseconds > reverseMs * 2
+        ? Duration(milliseconds: widget.duration.inMilliseconds - reverseMs)
+        : widget.duration;
+
+    _autoDismissTimer = Timer(waitDuration, _handleDismiss);
+  }
+
+  void _handleDismiss() {
+    if (_isDismissed) return;
+    _isDismissed = true;
+    _autoDismissTimer?.cancel();
+    if (!mounted) {
+      widget.onDismiss();
+      return;
+    }
+    _controller.reverse().then((_) {
+      if (mounted) {
+        widget.onDismiss();
       }
     });
   }
 
-  void _handleDismiss() {
-    if (!_isDismissed) {
-      _isDismissed = true;
-      _controller.reverse().then((_) {
-        if (mounted) {
-          widget.onDismiss();
-        }
-      });
-    }
-  }
-
-  // Convert custom SnackBarDismissDirection to Flutter's DismissDirection
   DismissDirection _convertDismissDirection(
     SnackBarDismissDirection direction,
   ) {
@@ -142,74 +171,105 @@ class _SnackBarWidgetState extends State<SnackBarWidget>
 
   @override
   void dispose() {
+    _autoDismissTimer?.cancel();
     _controller.dispose();
+    _progressController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final defaultMargin =
+    final mediaPadding = MediaQuery.paddingOf(context);
+    final isBanner = widget.style == SnackBarStyle.banner;
+
+    final resolvedMargin =
         widget.margin ??
         EdgeInsets.only(
-          left: 16,
-          right: 16,
-          top: widget.position == SnackBarPosition.top ? 50 : 0,
-          bottom: widget.position == SnackBarPosition.bottom ? 30 : 0,
+          left: isBanner ? 0 : 16,
+          right: isBanner ? 0 : 16,
+          top: widget.position == SnackBarPosition.top
+              ? (isBanner ? mediaPadding.top : mediaPadding.top + 12) +
+                    widget.stackOffset
+              : 0,
+          bottom: widget.position == SnackBarPosition.bottom
+              ? (isBanner ? mediaPadding.bottom : mediaPadding.bottom + 16) +
+                    widget.stackOffset
+              : 0,
         );
 
-    // Use custom builder if provided
-    Widget snackBarContent = widget.customBuilder != null
-        ? widget.customBuilder!(
-            context,
-            widget.title,
-            widget.message,
-            widget.colors,
-            widget.icon,
-          )
-        : StyleFactory.buildStyle(
-            style: widget.style,
-            message: widget.message,
-            title: widget.title,
-            color: widget.colors,
-            icon: widget.icon,
-            actionLabel: widget.actionLabel,
-            onActionPressed: widget.onActionPressed,
-            titleColor: widget.titleColor,
-            messageColor: widget.messageColor,
-            titleFontSize: widget.titleFontSize,
-            messageFontSize: widget.messageFontSize,
-            titleFontWeight: widget.titleFontWeight,
-            messageFontWeight: widget.messageFontWeight,
-          );
+    final bool needsLiveProgress =
+        widget.showProgressBar || widget.style == SnackBarStyle.progressBar;
 
-    if (widget.onTap != null) {
-      snackBarContent = GestureDetector(
-        onTap: widget.onTap,
-        child: snackBarContent,
+    Widget buildContent(double? progress) {
+      if (widget.customBuilder != null) {
+        return widget.customBuilder!(
+          context,
+          widget.title,
+          widget.message,
+          widget.colors,
+          widget.icon,
+        );
+      }
+
+      return StyleFactory.buildStyle(
+        widget.style,
+        SnackBarStyleConfig(
+          message: widget.message,
+          title: widget.title,
+          color: widget.colors,
+          icon: widget.icon,
+          type: widget.type,
+          actionLabel: widget.actionLabel,
+          onActionPressed: widget.onActionPressed,
+          onClose: _handleDismiss,
+          showCloseButton: widget.showCloseButton,
+          showProgressBar: widget.showProgressBar,
+          progress: progress,
+          timestamp: widget.timestamp,
+          titleColor: widget.titleColor,
+          messageColor: widget.messageColor,
+          titleFontSize: widget.titleFontSize,
+          messageFontSize: widget.messageFontSize,
+          titleFontWeight: widget.titleFontWeight,
+          messageFontWeight: widget.messageFontWeight,
+          borderRadius: widget.borderRadius,
+        ),
       );
     }
 
-    if (widget.dismissible) {
-      // Convert DismissDirection to Flutter's DismissDirection
-      final flutterDismissDirection = _convertDismissDirection(
-        widget.dismissDirection,
-      );
+    Widget content = needsLiveProgress
+        ? AnimatedBuilder(
+            animation: _progressController,
+            builder: (context, _) => buildContent(_progressController.value),
+          )
+        : buildContent(null);
 
-      snackBarContent = Dismissible(
-        key: UniqueKey(),
-        direction: flutterDismissDirection,
-        onDismissed: (_) => _handleDismiss(),
-        child: snackBarContent,
+    if (widget.onTap != null) {
+      content = GestureDetector(onTap: widget.onTap, child: content);
+    }
+
+    if (widget.dismissible) {
+      content = Dismissible(
+        key: _dismissibleKey,
+        direction: _convertDismissDirection(widget.dismissDirection),
+        onDismissed: (_) {
+          if (!_isDismissed) {
+            _isDismissed = true;
+            _autoDismissTimer?.cancel();
+            widget.onDismiss();
+          }
+        },
+        child: content,
       );
     }
 
     return Positioned(
-      top: widget.position == SnackBarPosition.top ? defaultMargin.top : null,
+      top: widget.position == SnackBarPosition.top ? resolvedMargin.top : null,
       bottom: widget.position == SnackBarPosition.bottom
-          ? defaultMargin.bottom
+          ? resolvedMargin.bottom
           : null,
-      left: defaultMargin.left,
-      right: defaultMargin.right,
+      left: resolvedMargin.left,
+      right: resolvedMargin.right,
       child: SlideTransition(
         position: _slideAnimation,
         child: FadeTransition(
@@ -217,8 +277,11 @@ class _SnackBarWidgetState extends State<SnackBarWidget>
           child: ScaleTransition(
             scale: _scaleAnimation,
             child: widget.width != null
-                ? SizedBox(width: widget.width, child: snackBarContent)
-                : snackBarContent,
+                ? Align(
+                    alignment: Alignment.center,
+                    child: SizedBox(width: widget.width, child: content),
+                  )
+                : content,
           ),
         ),
       ),

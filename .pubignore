@@ -1,12 +1,22 @@
-# Ignore web demo build (for GitHub Pages only)
+# Ignore web demo builds (for GitHub Pages / hosting only)
 docs/
+snackbar/
+snackbar-web.zip
 
-# Ignore structure documentation files
-STRUCTURE.md
-RESTRUCTURE_SUMMARY.md
-
-# Ignore example build files
+# Ignore local build caches & test artifacts
+build/
+.dart_tool/
 example/build/
+example/android/build/
+example/android/.gradle/
 example/.dart_tool/
 example/.flutter-plugins
 example/.flutter-plugins-dependencies
+
+# Ignore screenshots from published tarball (loaded via raw.githubusercontent.com)
+screenshots/
+
+# Ignore local generator scripts & structure notes
+tool/
+STRUCTURE.md
+RESTRUCTURE_SUMMARY.md

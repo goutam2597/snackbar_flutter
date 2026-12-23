@@ -3,119 +3,160 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:snackbar_flutter/snackbar_flutter.dart';
 
 void main() {
-  group('CustomSnackBar Tests', () {
-    testWidgets('Shows classic style snackbar', (WidgetTester tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Builder(
-              builder: (BuildContext context) {
-                return ElevatedButton(
+  Widget wrapWithButton({
+    required VoidCallback onPressed,
+    String label = 'Show Snackbar',
+  }) {
+    return MaterialApp(
+      home: Scaffold(
+        body: Builder(
+          builder: (context) =>
+              ElevatedButton(onPressed: onPressed, child: Text(label)),
+        ),
+      ),
+    );
+  }
+
+  group('CustomSnackBar overlay tests', () {
+    testWidgets('Shows every single SnackBarStyle without throwing', (
+      WidgetTester tester,
+    ) async {
+      for (final style in SnackBarStyle.values) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Scaffold(
+              body: Builder(
+                builder: (context) => ElevatedButton(
                   onPressed: () {
                     CustomSnackBar.show(
                       context: context,
-                      message: 'Test message',
+                      title: 'Title ${style.name}',
+                      message: 'Testing ${style.name}',
+                      style: style,
                       type: SnackBarType.success,
-                      style: SnackBarStyle.classic,
+                      actionLabel: 'UNDO',
+                      onActionPressed: () {},
+                      showCloseButton: true,
+                      showProgressBar: true,
+                      timestamp: 'now',
                     );
                   },
-                  child: const Text('Show Snackbar'),
-                );
-              },
+                  child: const Text('Trigger'),
+                ),
+              ),
             ),
           ),
-        ),
-      );
+        );
 
-      // Tap the button to show snackbar
-      await tester.tap(find.text('Show Snackbar'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
+        await tester.tap(find.text('Trigger'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 420));
 
-      // Verify snackbar message is displayed
-      expect(find.text('Test message'), findsOneWidget);
+        if (style != SnackBarStyle.iconOnly) {
+          expect(find.text('Testing ${style.name}'), findsOneWidget);
+        }
+
+        CustomSnackBar.dismissAll();
+        await tester.pump();
+      }
     });
 
-    testWidgets('Shows snackbar at top position', (WidgetTester tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Builder(
-              builder: (BuildContext context) {
-                return ElevatedButton(
-                  onPressed: () {
-                    CustomSnackBar.show(
-                      context: context,
-                      message: 'Top message',
-                      position: SnackBarPosition.top,
-                    );
-                  },
-                  child: const Text('Show Top'),
-                );
-              },
-            ),
-          ),
-        ),
-      );
-
-      await tester.tap(find.text('Show Top'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
-
-      expect(find.text('Top message'), findsOneWidget);
-    });
-
-    testWidgets('Shows snackbar with custom title', (
+    testWidgets('Renders readable light type without error', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: Builder(
-              builder: (BuildContext context) {
-                return ElevatedButton(
-                  onPressed: () {
-                    CustomSnackBar.show(
-                      context: context,
-                      message: 'Custom message',
-                      title: 'Custom Title',
-                    );
-                  },
-                  child: const Text('Show Custom'),
-                );
-              },
+              builder: (context) => ElevatedButton(
+                onPressed: () {
+                  CustomSnackBar.show(
+                    context: context,
+                    message: 'Light notification',
+                    type: SnackBarType.light,
+                    style: SnackBarStyle.classic,
+                  );
+                },
+                child: const Text('Show Light'),
+              ),
             ),
           ),
         ),
       );
 
-      await tester.tap(find.text('Show Custom'));
+      await tester.tap(find.text('Show Light'));
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 420));
 
-      expect(find.text('Custom Title'), findsOneWidget);
-      expect(find.text('Custom message'), findsOneWidget);
+      expect(find.text('Light notification'), findsOneWidget);
+      CustomSnackBar.dismissAll();
+      await tester.pump();
     });
 
-    testWidgets('Snackbar dismisses after duration', (
+    testWidgets('Applies custom title & message typography overrides', (
       WidgetTester tester,
     ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: Builder(
-              builder: (BuildContext context) {
-                return ElevatedButton(
-                  onPressed: () {
-                    CustomSnackBar.show(
-                      context: context,
-                      message: 'Dismissible message',
-                      duration: const Duration(seconds: 2),
-                    );
-                  },
-                  child: const Text('Show'),
-                );
-              },
+              builder: (context) => ElevatedButton(
+                onPressed: () {
+                  CustomSnackBar.show(
+                    context: context,
+                    title: 'Styled Title',
+                    message: 'Styled Message',
+                    style: SnackBarStyle.minimal,
+                    titleColor: const Color(0xFFFF0055),
+                    messageColor: const Color(0xFF0055FF),
+                    titleFontSize: 19,
+                    messageFontSize: 15,
+                    titleFontWeight: FontWeight.w900,
+                    messageFontWeight: FontWeight.w600,
+                  );
+                },
+                child: const Text('Show Styled'),
+              ),
+            ),
+          ),
+        ),
+      );
+
+      await tester.tap(find.text('Show Styled'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 420));
+
+      final titleWidget = tester.widget<Text>(find.text('Styled Title'));
+      final messageWidget = tester.widget<Text>(find.text('Styled Message'));
+
+      expect(titleWidget.style?.color, const Color(0xFFFF0055));
+      expect(titleWidget.style?.fontSize, 19);
+      expect(titleWidget.style?.fontWeight, FontWeight.w900);
+      expect(messageWidget.style?.color, const Color(0xFF0055FF));
+      expect(messageWidget.style?.fontSize, 15);
+      expect(messageWidget.style?.fontWeight, FontWeight.w600);
+
+      CustomSnackBar.dismissAll();
+      await tester.pump();
+    });
+
+    testWidgets('Auto-dismisses after duration including short durations', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Builder(
+              builder: (context) => ElevatedButton(
+                onPressed: () {
+                  CustomSnackBar.show(
+                    context: context,
+                    message: 'Quick message',
+                    duration: const Duration(milliseconds: 300),
+                  );
+                },
+                child: const Text('Show'),
+              ),
             ),
           ),
         ),
@@ -123,245 +164,174 @@ void main() {
 
       await tester.tap(find.text('Show'));
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('Quick message'), findsOneWidget);
 
-      expect(find.text('Dismissible message'), findsOneWidget);
-
-      // Wait for duration + animation time
-      await tester.pump(const Duration(seconds: 2, milliseconds: 500));
-
-      expect(find.text('Dismissible message'), findsNothing);
+      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pumpAndSettle();
+      expect(find.text('Quick message'), findsNothing);
     });
 
-    testWidgets('Shows error type snackbar', (WidgetTester tester) async {
+    testWidgets('Supports multiple stacked snackbars and dismissAll', (
+      WidgetTester tester,
+    ) async {
+      int count = 0;
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: Builder(
-              builder: (BuildContext context) {
-                return ElevatedButton(
-                  onPressed: () {
-                    CustomSnackBar.show(
-                      context: context,
-                      message: 'Error occurred',
-                      type: SnackBarType.error,
-                    );
-                  },
-                  child: const Text('Show Error'),
-                );
-              },
+              builder: (context) => ElevatedButton(
+                onPressed: () {
+                  count++;
+                  CustomSnackBar.show(
+                    context: context,
+                    message: 'Message #$count',
+                    replaceExisting: false,
+                  );
+                },
+                child: const Text('Push'),
+              ),
             ),
           ),
         ),
       );
 
-      await tester.tap(find.text('Show Error'));
+      await tester.tap(find.text('Push'));
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.text('Push'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 420));
 
-      expect(find.text('Error'), findsOneWidget);
-      expect(find.text('Error occurred'), findsOneWidget);
+      expect(find.text('Message #1'), findsOneWidget);
+      expect(find.text('Message #2'), findsOneWidget);
+      expect(CustomSnackBar.isShowing, isTrue);
+
+      CustomSnackBar.dismissAll();
+      await tester.pump();
+
+      expect(find.text('Message #1'), findsNothing);
+      expect(find.text('Message #2'), findsNothing);
+      expect(CustomSnackBar.isShowing, isFalse);
     });
 
-    testWidgets('Shows warning type snackbar', (WidgetTester tester) async {
+    testWidgets('Shows top position banner cleanly', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: Builder(
-              builder: (BuildContext context) {
-                return ElevatedButton(
-                  onPressed: () {
-                    CustomSnackBar.show(
-                      context: context,
-                      message: 'Warning message',
-                      type: SnackBarType.warning,
-                    );
-                  },
-                  child: const Text('Show Warning'),
-                );
-              },
+              builder: (context) => ElevatedButton(
+                onPressed: () {
+                  CustomSnackBar.show(
+                    context: context,
+                    message: 'Top Banner',
+                    style: SnackBarStyle.banner,
+                    position: SnackBarPosition.top,
+                  );
+                },
+                child: const Text('Show Banner'),
+              ),
             ),
           ),
         ),
       );
 
-      await tester.tap(find.text('Show Warning'));
+      await tester.tap(find.text('Show Banner'));
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
-
-      expect(find.text('Warning'), findsOneWidget);
-      expect(find.text('Warning message'), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 420));
+      expect(find.text('Top Banner'), findsOneWidget);
+      CustomSnackBar.dismissAll();
+      await tester.pump();
     });
 
-    testWidgets('Shows info type snackbar', (WidgetTester tester) async {
+    testWidgets('Action callback fires when tapped', (
+      WidgetTester tester,
+    ) async {
+      bool tapped = false;
       await tester.pumpWidget(
         MaterialApp(
           home: Scaffold(
             body: Builder(
-              builder: (BuildContext context) {
-                return ElevatedButton(
-                  onPressed: () {
-                    CustomSnackBar.show(
-                      context: context,
-                      message: 'Info message',
-                      type: SnackBarType.info,
-                    );
-                  },
-                  child: const Text('Show Info'),
-                );
-              },
+              builder: (context) => ElevatedButton(
+                onPressed: () {
+                  CustomSnackBar.show(
+                    context: context,
+                    message: 'Item archived',
+                    style: SnackBarStyle.progressBar,
+                    actionLabel: 'UNDO',
+                    onActionPressed: () => tapped = true,
+                  );
+                },
+                child: const Text('Archive'),
+              ),
             ),
           ),
         ),
       );
 
-      await tester.tap(find.text('Show Info'));
+      await tester.tap(find.text('Archive'));
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pump(const Duration(milliseconds: 420));
 
-      expect(find.text('Info'), findsOneWidget);
-      expect(find.text('Info message'), findsOneWidget);
+      await tester.tap(find.text('UNDO'));
+      expect(tapped, isTrue);
+
+      CustomSnackBar.dismissAll();
+      await tester.pump();
     });
 
-    testWidgets('Shows minimal style snackbar', (WidgetTester tester) async {
+    testWidgets('SnackBarView renders inline without Overlay', (
+      WidgetTester tester,
+    ) async {
       await tester.pumpWidget(
-        MaterialApp(
+        const MaterialApp(
           home: Scaffold(
-            body: Builder(
-              builder: (BuildContext context) {
-                return ElevatedButton(
-                  onPressed: () {
-                    CustomSnackBar.show(
-                      context: context,
-                      message: 'Minimal style',
-                      style: SnackBarStyle.minimal,
-                    );
-                  },
-                  child: const Text('Show Minimal'),
-                );
-              },
+            body: Center(
+              child: SnackBarView(
+                title: 'Inline Title',
+                message: 'Inline preview works!',
+                type: SnackBarType.primary,
+                style: SnackBarStyle.aurora,
+              ),
             ),
           ),
         ),
       );
 
-      await tester.tap(find.text('Show Minimal'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
-
-      expect(find.text('Minimal style'), findsOneWidget);
+      expect(find.text('Inline Title'), findsOneWidget);
+      expect(find.text('Inline preview works!'), findsOneWidget);
     });
 
-    testWidgets('Shows gradient style snackbar', (WidgetTester tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Builder(
-              builder: (BuildContext context) {
-                return ElevatedButton(
-                  onPressed: () {
-                    CustomSnackBar.show(
-                      context: context,
-                      message: 'Gradient style',
-                      style: SnackBarStyle.gradient,
-                    );
-                  },
-                  child: const Text('Show Gradient'),
-                );
-              },
-            ),
-          ),
-        ),
-      );
-
-      await tester.tap(find.text('Show Gradient'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
-
-      expect(find.text('Gradient style'), findsOneWidget);
-    });
-
-    testWidgets('Shows compact style snackbar', (WidgetTester tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          home: Scaffold(
-            body: Builder(
-              builder: (BuildContext context) {
-                return ElevatedButton(
-                  onPressed: () {
-                    CustomSnackBar.show(
-                      context: context,
-                      message: 'Compact',
-                      style: SnackBarStyle.compact,
-                    );
-                  },
-                  child: const Text('Show Compact'),
-                );
-              },
-            ),
-          ),
-        ),
-      );
-
-      await tester.tap(find.text('Show Compact'));
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 500));
-
-      expect(find.text('Compact'), findsOneWidget);
+    testWidgets('wrapWithButton sanity helper', (WidgetTester tester) async {
+      await tester.pumpWidget(wrapWithButton(onPressed: () {}));
+      expect(find.text('Show Snackbar'), findsOneWidget);
     });
   });
 
-  group('SnackBarType Tests', () {
-    test('All SnackBarType values exist', () {
+  group('Enum coverage tests', () {
+    test('All 10 SnackBarType values exist', () {
       expect(SnackBarType.values.length, equals(10));
-      expect(SnackBarType.values, contains(SnackBarType.success));
-      expect(SnackBarType.values, contains(SnackBarType.error));
-      expect(SnackBarType.values, contains(SnackBarType.warning));
-      expect(SnackBarType.values, contains(SnackBarType.info));
-      expect(SnackBarType.values, contains(SnackBarType.primary));
-      expect(SnackBarType.values, contains(SnackBarType.secondary));
-      expect(SnackBarType.values, contains(SnackBarType.dark));
-      expect(SnackBarType.values, contains(SnackBarType.light));
-      expect(SnackBarType.values, contains(SnackBarType.gradient));
-      expect(SnackBarType.values, contains(SnackBarType.custom));
     });
-  });
 
-  group('SnackBarStyle Tests', () {
-    test('All SnackBarStyle values exist', () {
-      expect(SnackBarStyle.values.length, equals(24));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.classic));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.frosted));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.minimal));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.gradient));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.floating));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.material));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.ios));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.outlined));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.compact));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.expanded));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.iconOnly));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.neon));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.neumorphic));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.card));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.pill));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.banner));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.grunge));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.bubble));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.stripe));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.pixel));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.glass));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.threeDimensional));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.dotted));
-      expect(SnackBarStyle.values, contains(SnackBarStyle.diagonal));
+    test('All 36 SnackBarStyle values exist', () {
+      expect(SnackBarStyle.values.length, equals(36));
+      expect(SnackBarStyle.values, contains(SnackBarStyle.brutalist));
+      expect(SnackBarStyle.values, contains(SnackBarStyle.cyberpunk));
+      expect(SnackBarStyle.values, contains(SnackBarStyle.dynamicIsland));
+      expect(SnackBarStyle.values, contains(SnackBarStyle.aurora));
+      expect(SnackBarStyle.values, contains(SnackBarStyle.ribbon));
+      expect(SnackBarStyle.values, contains(SnackBarStyle.timeline));
+      expect(SnackBarStyle.values, contains(SnackBarStyle.spotlight));
+      expect(SnackBarStyle.values, contains(SnackBarStyle.progressBar));
+      expect(SnackBarStyle.values, contains(SnackBarStyle.iosToast));
+      expect(SnackBarStyle.values, contains(SnackBarStyle.materialSingleLine));
+      expect(SnackBarStyle.values, contains(SnackBarStyle.nativeAlert));
+      expect(SnackBarStyle.values, contains(SnackBarStyle.slimLine));
     });
-  });
 
-  group('SnackBarPosition Tests', () {
     test('All SnackBarPosition values exist', () {
       expect(SnackBarPosition.values.length, equals(2));
-      expect(SnackBarPosition.values, contains(SnackBarPosition.top));
-      expect(SnackBarPosition.values, contains(SnackBarPosition.bottom));
     });
   });
 }
